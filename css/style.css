@@ -1,0 +1,141 @@
+/* =============================================
+   CLEAN WHITE REGISTRATION THEME (NO DARK COLORS)
+   ============================================= */
+
+body {
+    font-family: "Poppins", sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 0;
+}
+
+/* ---------- HEADER ---------- */
+.header {
+    text-align: center;
+    padding: 25px 10px;
+    background: white;
+    border-bottom: 1px solid #e4e7ec;
+}
+
+.header h1 {
+    margin: 8px 0 4px;
+    font-size: 26px;
+    font-weight: 600;
+}
+
+.header p {
+    margin: 0;
+    font-size: 15px;
+    color: #445065;
+}
+
+/* ---------- FORM CONTAINER ---------- */
+.register-box {
+    max-width: 1000px;
+    margin: 25px auto;
+    background: #ffffff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+}
+
+/* Section Title */
+.register-box h2,
+.register-box h3 {
+    font-weight: 600;
+    color: #1e2a45;
+    margin-bottom: 20px;
+}
+
+/* ---------- INPUT GROUP (single column) ---------- */
+.input-group,
+.team-id-box {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Labels */
+label {
+    font-weight: 500;
+    margin-bottom: 6px;
+    color: #344461;
+}
+
+/* ---------- INPUTS ---------- */
+input,
+select,
+textarea {
+    padding: 12px 14px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 1px solid #ccd3de;
+    background: #f9fafc;
+    transition: 0.2s ease;
+    width: 80%;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #4f7aff;
+    box-shadow: 0 0 0 3px rgba(79,122,255,0.25);
+    outline: none;
+}
+
+/* ---------- MEMBER INPUT GRID ---------- */
+.member-box {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+}
+
+@media (max-width: 768px) {
+    .member-box {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ---------- TEXTAREA ---------- */
+textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+/* ---------- ERROR MESSAGE ---------- */
+.error-msg {
+    display: none;
+    background: #ffe8e8;
+    color: #d10000;
+    padding: 10px 15px;
+    border-radius: 6px;
+    font-weight: 500;
+    margin-bottom: 20px;
+}
+
+/* ---------- SUBMIT BUTTON ---------- */
+.submit-btn {
+    background: #4f7aff;
+    color: white;
+    width: 100%;
+    padding: 14px 0;
+    font-size: 17px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 15px;
+    transition: 0.2s ease;
+}
+
+.submit-btn:hover {
+    background: #3d63ff;
+}
+
+/* ---------- HR ---------- */
+hr {
+    border: none;
+    height: 1px;
+    background: #e4e7ec;
+    margin: 25px 0;
+}

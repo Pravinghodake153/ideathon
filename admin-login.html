@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Login | NextXL Ideathon</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: #f8fafc;
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .login-box {
+      background: #ffffff;
+      padding: 35px;
+      width: 360px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 6px;
+      color: #1E3A8A;
+    }
+
+    .logo {
+      width: 78px;
+      margin-bottom: 8px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 14px;
+      border: none;
+      background: #1E3A8A;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 8px;
+      transition: 0.18s;
+    }
+    button:hover { background: #0b1f60; }
+
+    #errorMsg {
+      margin-top: 14px;
+      color: #dc2626;
+      font-size: 14px;
+      display: none;
+    }
+
+    small.hint {
+      display:block;
+      margin-top:10px;
+      color:#475569;
+      font-size:13px;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="login-box">
+    <img src="images/Mirai-logo.jpeg" style="width:100px;"  alt="Logo">
+    <h2>Admin Login</h2>
+    <p style="margin:0;color:#475569">NextXL Ideathon — Mirai School of Technology</p>
+
+    <input type="password" id="adminPin" placeholder="Enter 6-digit PIN" maxlength="6" />
+
+    <button onclick="verifyPin()">Login</button>
+
+    <p id="errorMsg">Invalid PIN. Try again.</p>
+    <small class="hint">Default PIN: 6 numbers — change it later in Settings → Security</small>
+  </div>
+
+  <!-- Firebase v8 SDKs (required for admin features later) -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+  <!-- Your firebase-config.js should be present at js/firebase-config.js and contain the v8 config.
+       Example:
+       var firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", ... };
+       firebase.initializeApp(firebaseConfig);
+       var db = firebase.firestore();
+  -->
+
+  <script src="js/firebase-config.js"></script>
+
+  <!-- Utility helpers (team id generator, settings helpers, session helpers) -->
+  <script src="js/utils.js"></script>
+
+  <script> loadEventLogo(); </script>
+  <!-- Admin login logic -->
+  <script src="js/admin-login.js"></script>
+
+</body>
+</html>

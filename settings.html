@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Settings | NextXL Admin</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+
+<body>
+<div class="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <img src="images/Mirai-logo.jpeg" class="dynamic-logo" alt="logo">
+
+    <h2>NextXL Admin</h2>
+    <div class="small">Mirai School of Technology</div>
+
+    <button onclick="location.href='admin-dashboard.html'">Dashboard</button>
+    <button onclick="location.href='attendance.html'">Attendance</button>
+    <button onclick="location.href='qr-scanner.html'">QR Scanner</button>
+    <button style="background:#0b1e63;color:white;">Settings</button>
+
+    <div class="logout-box">
+      <button onclick="logoutAdmin()">Logout</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <h1>Settings</h1>
+
+    <!-- 🔵 Event Settings -->
+    <div class="card" style="margin-bottom:20px;">
+      <h2 style="color:#1E3A8A;margin-top:0;">Event Settings</h2>
+
+      <label>Event Name</label>
+      <input id="eventName">
+
+      <label>Event Date</label>
+      <input type="date" id="eventDate">
+
+      <label>Event Time</label>
+      <input type="time" id="eventTime">
+
+      <label>Event Location</label>
+      <input id="eventLocation" placeholder="Eg: Mirai School of Technology, Bengaluru">
+
+      <label>Event Logo</label>
+      <input type="file" id="logoInput" accept="image/*">
+
+      <div style="margin-top:10px;">
+        <img id="logoPreview" src="images/logo.png" style="width:120px;border-radius:10px;background:#fff;padding:8px;">
+      </div>
+
+      <button class="btn btn-primary" style="margin-top:14px;" onclick="saveEventSettings()">Save Event Settings</button>
+
+      <div id="eventMsg" class="muted" style="margin-top:10px;"></div>
+    </div>
+
+    <!-- 🟢 Admin Security (PIN Change) -->
+    <div class="card" style="margin-bottom:20px;">
+      <h2 style="color:#1E3A8A;margin-top:0;">Admin Security</h2>
+
+      <label>Old PIN</label>
+      <input id="oldPin" type="password" maxlength="6" placeholder="Enter current PIN">
+
+      <label>New PIN (6 digits)</label>
+      <input id="newPin" type="password" maxlength="6">
+
+      <button class="btn btn-primary" style="margin-top:12px;" onclick="updatePin()">Update PIN</button>
+
+      <div id="pinMsg" class="muted" style="margin-top:10px;"></div>
+    </div>
+
+    <!-- 🟣 WhatsApp Settings -->
+    <div class="card" style="margin-bottom:20px;">
+      <h2 style="color:#1E3A8A;margin-top:0;">WhatsApp Settings</h2>
+
+      <label>Enable WhatsApp</label>
+      <input type="checkbox" id="waToggle">
+
+      <div id="waFields" style="display:none;margin-top:12px;">
+        <label>Ultramsg Instance ID</label>
+        <input id="waInstance" placeholder="Example: instance12345">
+
+        <label>Ultramsg Token</label>
+        <input id="waToken" placeholder="Your API token">
+
+        <label>Sender Number</label>
+        <input id="waNumber" placeholder="+91XXXXXXXXXX">
+
+        <button class="btn btn-ghost" style="margin-top:10px" onclick="testWA()">Test WhatsApp API</button>
+        <div id="waMsg" class="muted" style="margin-top:8px;"></div>
+      </div>
+
+      <button class="btn btn-primary" style="margin-top:14px;" onclick="saveWA()">Save WhatsApp Settings</button>
+    </div>
+
+    <!-- 🟠 Email Settings -->
+    <div class="card" style="margin-bottom:20px;">
+      <h2 style="color:#1E3A8A;margin-top:0;">Email Settings</h2>
+
+      <label>Enable Email</label>
+      <input type="checkbox" id="emailToggle">
+
+      <div id="emailFields" style="display:none;margin-top:12px;">
+        <label>EmailJS Service ID</label>
+        <input id="emailService">
+
+        <label>EmailJS Template ID (Approval Mail)</label>
+        <input id="emailTemplate">
+
+        <label>EmailJS User ID</label>
+        <input id="emailUser">
+      </div>
+
+      <button class="btn btn-primary" style="margin-top:14px;" onclick="saveEmail()">Save Email Settings</button>
+
+      <div id="emailMsg" class="muted" style="margin-top:10px;"></div>
+    </div>
+
+  </main>
+
+</div>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+
+
+<script src="js/firebase-config.js"></script>
+<script src="js/utils.js"></script>
+<script> loadEventLogo(); requireAdmin(); </script>
+
+<script src="js/settings.js"></script>
+
+</body>
+</html>

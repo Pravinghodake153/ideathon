@@ -1,0 +1,259 @@
+/* ===========================
+   ADMIN PANEL UI (Mirai Theme)
+   =========================== */
+
+:root {
+  --navy:#1E3A8A;
+  --blue:#3B82F6;
+  --bg:#f1f5f9;
+  --card:#ffffff;
+  --text:#0f172a;
+  --muted:#475569;
+}
+
+/* layout */
+body {
+  margin:0;
+  padding:0;
+  font-family:"Poppins",sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+.app {
+  display:flex;
+  height:100vh;
+}
+
+.sidebar {
+  width:260px;
+  padding:20px;
+  background:linear-gradient(180deg,var(--navy),var(--blue));
+  color:#fff;
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+}
+
+.sidebar img {
+  width:70px;
+  height:70px;
+  object-fit:contain;
+  margin-bottom:10px;
+}
+
+.sidebar h2 {
+  margin:0;
+  font-size:22px;
+}
+
+.small {
+  font-size:13px;
+  opacity:0.85;
+  margin-bottom:16px;
+}
+
+.sidebar button {
+  width:100%;
+  padding:10px 12px;
+  font-size:15px;
+  border:none;
+  background:#fff;
+  color:var(--navy);
+  border-radius:10px;
+  cursor:pointer;
+  margin-bottom:10px;
+  font-weight:600;
+}
+
+.sidebar button:hover {
+  background:#e0e7ff;
+}
+
+.logout-box {
+  margin-top:auto;
+}
+
+/* main area */
+.main {
+  flex:1;
+  padding:22px;
+  overflow:auto;
+}
+
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+
+.topbar h1 {
+  margin:0;
+  color:var(--navy);
+  font-size:24px;
+}
+
+/* search + filter */
+.search {
+  padding:10px 12px;
+  border:1px solid #cbd5e1;
+  border-radius:10px;
+  min-width:260px;
+  font-size:15px;
+}
+
+.filter {
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid #cbd5e1;
+  font-size:15px;
+}
+
+.btn {
+  padding:10px 14px;
+  border:none;
+  border-radius:10px;
+  font-size:14px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.btn-primary {
+  background:var(--navy);
+  color:white;
+}
+
+.btn-primary:hover {
+  background:#0b1e63;
+}
+
+.btn-ghost {
+  background:white;
+  color:var(--navy);
+  border:1px solid #cbd5e1;
+}
+
+/* card + table */
+.card {
+  background:var(--card);
+  padding:16px;
+  border-radius:12px;
+  box-shadow:0 6px 20px rgba(2,6,23,0.07);
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+}
+
+th, td {
+  padding:10px 8px;
+  text-align:left;
+  border-bottom:1px solid #e2e8f0;
+  font-size:14px;
+}
+
+th {
+  color:var(--navy);
+  font-weight:600;
+}
+
+.status-pending { color:#f59e0b; font-weight:600; }
+.status-selected { color:#16a34a; font-weight:600; }
+.status-rejected { color:#ef4444; font-weight:600; }
+
+/* action buttons inline */
+.right-actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+
+/* modal */
+.modal-backdrop {
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.4);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:50;
+}
+
+.modal {
+  background:white;
+  width:900px;
+  max-width:95%;
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 8px 40px rgba(0,0,0,0.3);
+}
+
+.modal h3 {
+  margin:0;
+  color:var(--navy);
+}
+
+.close-btn {
+  float:right;
+  font-size:20px;
+  cursor:pointer;
+  color:var(--muted);
+}
+
+.grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+
+.row {
+  background:#f8fafc;
+  padding:12px;
+  border-radius:10px;
+}
+
+/* QR Ticket Page elements */
+.ticket {
+  background:linear-gradient(135deg,var(--navy),var(--blue));
+  color:white;
+  padding:18px;
+  border-radius:14px;
+  display:flex;
+  gap:18px;
+  align-items:flex-start;
+}
+
+.ticket-left {
+  flex:1;
+  background:rgba(255,255,255,0.06);
+  padding:14px;
+  border-radius:10px;
+}
+
+.ticket-right {
+  width:220px;
+  padding:14px;
+  background:rgba(255,255,255,0.1);
+  border-radius:10px;
+  text-align:center;
+}
+
+.notice {
+  margin-top:10px;
+  padding:10px;
+  background:rgba(0,0,0,0.15);
+  border-radius:10px;
+  color:white;
+  font-size:14px;
+}
+
+/* Responsive */
+@media(max-width:700px){
+  .app{flex-direction:column;}
+  .sidebar{width:100%;height:auto;}
+  .grid{grid-template-columns:1fr;}
+  .ticket{flex-direction:column;}
+}

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard | NextXL Ideathon</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
+
+  <style>
+    /* Minimal inline styles to ensure the page looks good even if admin.css not yet filled */
+    body { font-family: 'Poppins', sans-serif; margin:0; background:#f8fafc; color:#0f172a; }
+    .app { display:flex; height:100vh; }
+    .sidebar { width:260px; background: linear-gradient(180deg,#1E3A8A,#3B82F6); color:#fff; padding:22px; box-sizing:border-box; }
+    .sidebar h2 { margin:0 0 12px 0; font-size:20px; }
+    .sidebar .small { font-size:13px; opacity:0.9; margin-bottom:18px; }
+
+    .main { flex:1; padding:20px; overflow:auto; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
+    .topbar h1 { margin:0; font-size:20px; color:#0f172a; }
+    .controls { display:flex; gap:10px; align-items:center; }
+
+    input.search { padding:10px 12px; border-radius:8px; border:1px solid #cbd5e1; min-width:280px; }
+    select.filter { padding:10px 12px; border-radius:8px; border:1px solid #cbd5e1; }
+
+    .card { background:#fff; padding:14px; border-radius:10px; box-shadow:0 6px 20px rgba(2,6,23,0.06); }
+    table { width:100%; border-collapse:collapse; }
+    table th, table td { padding:10px 8px; text-align:left; border-bottom:1px solid #eef2ff; font-size:14px; }
+    table th { color:#1E3A8A; font-weight:600; }
+
+    .btn { padding:8px 10px; border-radius:8px; border:none; cursor:pointer; font-size:13px; }
+    .btn-primary { background:#1E3A8A; color:#fff; }
+    .btn-ghost { background:#fff; border:1px solid #cbd5e1; color:#0f172a; }
+    .status-pending { color:#f59e0b; font-weight:600; }
+    .status-selected { color:#16a34a; font-weight:600; }
+    .status-rejected { color:#ef4444; font-weight:600; }
+
+    .right-actions { display:flex; gap:8px; align-items:center; }
+    .logo-small { width:40px; height:40px; object-fit:contain; border-radius:6px; background:#fff; padding:4px; }
+
+    /* details modal */
+    .modal-backdrop { position:fixed; inset:0; background:rgba(2,6,23,0.5); display:none; align-items:center; justify-content:center; z-index:50; }
+    .modal { background:#fff; width:900px; max-width:95%; border-radius:10px; padding:18px; box-shadow:0 8px 40px rgba(2,6,23,0.25); }
+    .modal h3 { margin:0 0 8px 0; color:#1E3A8A; }
+    .modal .grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:10px; }
+    .modal .row { background:#f8fafc; padding:10px; border-radius:8px; }
+    .close-btn { float:right; cursor:pointer; color:#475569; }
+  </style>
+</head>
+<body>
+
+<div class="app">
+  <aside class="sidebar">
+    <img src="images/Mirai-logo.jpeg" style="width:60px;margin-bottom:10px"  alt="logo">
+    <h2>NextXL Admin</h2>
+    <div class="small">Mirai School of Technology</div>
+
+    <nav>
+      <div style="margin-top:12px"><button class="btn btn-ghost" onclick="location.href='admin-dashboard.html'">Dashboard</button></div>
+      <div style="margin-top:8px"><button class="btn btn-ghost" onclick="location.href='attendance.html'">Attendance</button></div>
+      <div style="margin-top:8px"><button class="btn btn-ghost" onclick="location.href='qr-scanner.html'">QR Scanner</button></div>
+      <div style="margin-top:8px"><button class="btn btn-ghost" onclick="location.href='settings.html'">Settings</button></div>
+    </nav>
+
+    <div style="position:absolute;bottom:18px; left:22px; right:22px;">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <small style="opacity:0.9">Logged in as Admin</small>
+        <button class="btn btn-ghost" onclick="logoutAdmin()">Logout</button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <h1>Registrations</h1>
+      <div class="controls">
+        <input type="text" id="searchInput" class="search" placeholder="Search by Team ID, Team Name, Leader, Member...">
+        <select id="statusFilter" class="filter">
+          <option value="all">All Status</option>
+          <option value="pending">Pending</option>
+          <option value="selected">Selected</option>
+          <option value="rejected">Rejected</option>
+        </select>
+        <button class="btn btn-primary" onclick="reloadTeams()">Refresh</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <table id="teamsTable">
+        <thead>
+          <tr>
+            <th>Team ID</th>
+            <th>Team Name</th>
+            <th>Leader</th>
+            <th>Phone</th>
+            <th>Idea</th>
+            <th>Status</th>
+            <th style="width:200px">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="teamsTbody">
+          <!-- Filled by JS -->
+        </tbody>
+      </table>
+    </div>
+  </main>
+</div>
+
+<!-- DETAILS MODAL -->
+<div id="detailsModal" class="modal-backdrop">
+  <div class="modal">
+    <span class="close-btn" onclick="closeModal()">✖</span>
+    <h3>Team Details</h3>
+
+    <div id="modalContent">
+      <!-- Filled by JS -->
+    </div>
+
+    <div style="margin-top:14px; text-align:right">
+      <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase libs -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+
+
+<!-- Config + Utils + Guard -->
+<script src="js/firebase-config.js"></script>
+<script src="js/utils.js"></script>
+<script>
+    loadEventLogo();
+  // Guard: require admin
+  requireAdmin();
+</script>
+
+<!-- Dashboard logic -->
+<script src="js/admin.js"></script>
+
+</body>
+</html>

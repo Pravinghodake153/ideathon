@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Details - NextXL Admin</title>
+
+    <link rel="stylesheet" href="css/admin.css">
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+    <script src="js/firebase-config.js"></script>
+    <script src="js/utils.js"></script>
+</head>
+
+<body onload="requireAdmin(); loadEventLogo(); loadTeamDetails();">
+
+<div class="app">
+
+    <aside class="sidebar">
+        <img src="images/logo.png" class="dynamic-logo" alt="logo">
+        <h2>NextXL Admin</h2>
+        <div class="small">Mirai School of Technology</div>
+
+        <button onclick="location.href='admin-dashboard.html'">Dashboard</button>
+        <button onclick="location.href='attendance.html'">Attendance</button>
+        <button onclick="location.href='qr-scanner.html'">QR Scanner</button>
+        <button onclick="location.href='settings.html'">Settings</button>
+
+        <div class="logout-box">
+            <button onclick="logoutAdmin()">Logout</button>
+        </div>
+    </aside>
+
+    <main class="main">
+
+        <h1>Team Details</h1>
+
+        <div class="card" id="t-info">
+            Loading team details…
+        </div>
+
+    </main>
+</div>
+
+<script src="js/team-details.js"></script>
+
+</body>
+</html>

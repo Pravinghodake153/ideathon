@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NextXL Ideathon – Registration | Mirai School of Technology</title>
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/form.css">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+    <img src="images/Mirai-logo.jpeg" style="width:100px;margin-top:10px; margin-left:10px;" alt="Logo">
+    <h1>NextXL IDEATHON 2025</h1>
+    <p>Mirai School of Technology, Bengaluru</p>
+</header>
+
+
+<!-- REGISTRATION CONTAINER -->
+ 
+<div class="register-box">
+
+    <h2 >Team Registration</h2>
+
+    <!-- AUTO TEAM ID -->
+    
+     <div class="team-id-box">
+        <label>Application ID (You Can't Change it):</label>
+        <input type="text" id="teamId" readonly>
+    </div>
+    <!-- TEAM NAME -->
+    <div class="input-group">
+        <label>Team Name *</label>
+        <input type="text" id="teamName" placeholder="Enter your team name" required>
+    </div>
+
+    <hr>
+
+    <!-- TEAM LEADER SECTION -->
+    <h3>Team Leader Details</h3>
+
+    <div class="member-box">
+        <input type="text" id="leaderName" placeholder="Leader Name *">
+        <input type="email" id="leaderEmail" placeholder="Leader Email *">
+        <input type="text" id="leaderPhone" placeholder="Leader Phone *">
+        <select id="leaderDept">
+            <option value="">Select Department *</option>
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>AI & ML</option>
+            <option>EEE</option>
+            <option>MECH</option>
+            <option>CIVIL</option>
+        </select>
+        <select id="leaderYear">
+            <option value="">Select Year *</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+        </select>
+
+        <select id="leaderGender">
+            <option value="">Gender *</option>
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+
+        <input type="url" id="leaderLinkedIn" placeholder="Leader LinkedIn URL *">
+        <input type="url" id="leaderGithub" placeholder="Leader GitHub (Optional)">
+    </div>
+
+    <hr>
+
+    <!-- MEMBER 1 -->
+    <h3>Member 1</h3>
+    <div class="member-box">
+        <input type="text" id="m1Name" placeholder="Full Name *">
+        <input type="email" id="m1Email" placeholder="Email *">
+        <input type="text" id="m1Phone" placeholder="Phone *">
+        <select id="m1Dept">
+            <option value="">Select Department *</option>
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>AI & ML</option>
+            <option>EEE</option>
+            <option>MECH</option>
+            <option>CIVIL</option>
+        </select>
+        <select id="m1Year">
+            <option value="">Select Year *</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+        </select>
+
+        <select id="m1Gender">
+            <option value="">Gender *</option>
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+
+        <input type="url" id="m1LinkedIn" placeholder="LinkedIn URL *">
+        <input type="url" id="m1Github" placeholder="GitHub (Optional)">
+    </div>
+
+    <!-- MEMBER 2 -->
+    <h3>Member 2</h3>
+    <div class="member-box">
+        <input type="text" id="m2Name" placeholder="Full Name *">
+        <input type="email" id="m2Email" placeholder="Email *">
+        <input type="text" id="m2Phone" placeholder="Phone *">
+        <select id="m2Dept">
+            <option value="">Select Department *</option>
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>AI & ML</option>
+            <option>EEE</option>
+            <option>MECH</option>
+            <option>CIVIL</option>
+        </select>
+        <select id="m2Year">
+            <option value="">Select Year *</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+        </select>
+
+        <select id="m2Gender">
+            <option value="">Gender *</option>
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+
+        <input type="url" id="m2LinkedIn" placeholder="LinkedIn URL *">
+        <input type="url" id="m2Github" placeholder="GitHub (Optional)">
+    </div>
+
+    <!-- MEMBER 3 -->
+    <h3>Member 3</h3>
+    <div class="member-box">
+        <input type="text" id="m3Name" placeholder="Full Name *">
+        <input type="email" id="m3Email" placeholder="Email *">
+        <input type="text" id="m3Phone" placeholder="Phone *">
+        <select id="m3Dept">
+            <option value="">Select Department *</option>
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>AI & ML</option>
+            <option>EEE</option>
+            <option>MECH</option>
+            <option>CIVIL</option>
+        </select>
+        <select id="m3Year">
+            <option value="">Select Year *</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+        </select>
+
+        <select id="m3Gender">
+            <option value="">Gender *</option>
+            <option>Male</option>
+            <option>Female</option>
+        </select>
+
+        <input type="url" id="m3LinkedIn" placeholder="LinkedIn URL *">
+        <input type="url" id="m3Github" placeholder="GitHub (Optional)">
+    </div>
+
+    <hr>
+
+    <!-- IDEA DETAILS -->
+    <h3>Idea Details</h3>
+
+    <div class="input-group">
+        <label>Idea Title *</label>
+        <input type="text" id="ideaTitle" placeholder="Enter idea title">
+    </div>
+
+    <div class="input-group">
+        <label>Idea Description *</label>
+        <textarea id="ideaDesc" placeholder="Explain your idea"></textarea>
+    </div>
+
+    <p id="errorBox" class="error-msg"></p>
+
+    <button class="submit-btn" onclick="submitForm()">Submit Registration</button>
+
+</div>
+
+
+<!-- Firebase Scripts -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+
+
+<script> loadEventLogo(); </script>
+<script src="js/firebase-config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/registration.js"></script>
+
+</body>
+</html>

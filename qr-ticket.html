@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QR Ticket | NextXL Ideathon</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --navy:#1E3A8A;
+      --blue:#3B82F6;
+      --bg:#f8fafc;
+      --card:#ffffff;
+      --muted:#475569;
+    }
+    body{font-family:'Poppins',sans-serif;background:var(--bg);margin:0;padding:20px; color:#0f172a;}
+    .container{max-width:900px;margin:18px auto;}
+    .top {display:flex;align-items:center;gap:16px;margin-bottom:14px;}
+    .logo {width:68px;height:68px;object-fit:contain;border-radius:8px;background:#fff;padding:8px;box-shadow:0 4px 14px rgba(2,6,23,0.06);}
+    h1{margin:0;color:var(--navy);font-size:20px;}
+    .meta{color:var(--muted);font-size:13px;}
+
+    .ticket {background:linear-gradient(135deg,var(--navy),var(--blue)); padding:18px;border-radius:12px;color:#fff;display:flex;gap:18px;align-items:center;}
+    .ticket-left{flex:1;background:rgba(255,255,255,0.06);padding:14px;border-radius:8px;}
+    .ticket-right{width:220px;display:flex;flex-direction:column;align-items:center;gap:10px;background:rgba(255,255,255,0.04);padding:12px;border-radius:8px;}
+
+    .label{font-size:12px;opacity:0.9}
+    .value{font-weight:600;font-size:16px;margin-top:6px}
+    .small {font-size:13px;color:#eef6ff;margin-top:6px}
+
+    .actions{margin-top:14px;display:flex;gap:8px}
+    .btn{padding:10px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
+    .btn-light{background:#fff;color:var(--navy)}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.18);color:#fff}
+
+    .info-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+    .info-card{background:rgba(255,255,255,0.06);padding:10px;border-radius:8px;min-width:150px}
+
+    .notice{margin-top:12px;color:#fff;background:rgba(0,0,0,0.12);padding:10px;border-radius:8px;font-size:13px}
+    .error{color:#ef4444;background:#fff3f2;padding:10px;border-radius:8px;margin-top:12px}
+    .muted{color:#e6eefc;font-size:13px}
+
+    /* Download preview style for html2canvas */
+    #ticketCard { width:100%; transform-origin:top left; }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="top">
+      <img src="images/logo.png" class="dynamic-logo" style="width:60px;margin-bottom:10px" class="logo" alt="logo">
+      <div>
+        <h1>NextXL Ideathon — Ticket</h1>
+        <div class="meta">Mirai School of Technology, Bengaluru</div>
+      </div>
+    </div>
+
+    <div id="contentArea">
+      <div id="loading" class="muted">Loading ticket…</div>
+
+      <div id="ticketWrapper" style="display:none">
+        <!-- Ticket card (this area will be screenshot/downloaded) -->
+        <div id="ticketCard" class="ticket">
+          <div class="ticket-left">
+            <div class="label">Event</div>
+            <div class="value" id="eventName">NextXL Ideathon</div>
+            <div class="small" id="eventWhen">Date & Time — editable in settings</div>
+
+            <div class="info-row">
+              <div class="info-card">
+                <div class="label">Team</div>
+                <div class="value" id="teamName">Team Name</div>
+                <div class="muted" id="teamIdText">Team ID: 250000</div>
+              </div>
+
+              <div class="info-card">
+                <div class="label">Leader</div>
+                <div class="value" id="leaderName">Leader Name</div>
+                <div class="muted" id="leaderContact">email | phone</div>
+              </div>
+
+              <div class="info-card">
+                <div class="label">Members</div>
+                <div class="muted" id="membersList">Member names</div>
+              </div>
+            </div>
+
+            <div style="margin-top:10px">
+              <div class="label">Idea</div>
+              <div class="value" id="ideaTitle">Idea Title</div>
+              <div class="muted" id="ideaDesc" style="margin-top:8px">Idea description goes here</div>
+            </div>
+
+            <div class="notice" id="statusNotice">Status: Pending</div>
+          </div>
+
+          <div class="ticket-right">
+            <div id="qrcode"></div>
+            <div class="muted">Scan for admin check-in</div>
+            <div class="small" id="qrHint">Only admin can access full details</div>
+          </div>
+        </div>
+
+        <div class="actions" style="margin-top:12px">
+          <button class="btn btn-light" id="downloadBtn">Download Ticket</button>
+          <button class="btn btn-ghost" id="printBtn">Print</button>
+          <button class="btn btn-ghost" id="regenBtn">Regenerate QR</button>
+        </div>
+      </div>
+
+      <div id="errorBox" style="display:none" class="error"></div>
+    </div>
+  </div>
+
+  <!-- External libs: QR generator + html2canvas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+
+
+  <!-- Firebase libs + config + utils -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/utils.js"></script>
+
+  <!-- Guard: admin-only -->
+  <script> loadEventLogo(); </script>
+
+  <!-- Ticket logic -->
+  <script src="js/qr-ticket.js"></script>
+</body>
+</html>
