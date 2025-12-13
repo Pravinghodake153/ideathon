@@ -1,50 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Team Details - NextXL Admin</title>
+  <meta charset="UTF-8">
+  <title>Team Details – NextXL Ideathon</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
 
-    <link rel="stylesheet" href="css/admin.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/admin.css">
 
-    <!-- Firebase -->
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
-
-    <script src="js/firebase-config.js"></script>
-    <script src="js/utils.js"></script>
 </head>
+<body class="theme-bright">
 
-<body onload="requireAdmin(); loadEventLogo(); loadTeamDetails();">
+<header class="admin-header">
+  <h1>Team Details</h1>
+  <div class="admin-actions">
+    <button onclick="openTicket()" class="admin-btn">View Ticket</button>
+    <button onclick="logoutAdmin()" class="admin-btn danger">Close</button>
+  </div>
+</header>
 
-<div class="app">
+<main class="admin-content">
 
-    <aside class="sidebar">
-        <img src="images/logo.png" class="dynamic-logo" alt="logo">
-        <h2>NextXL Admin</h2>
-        <div class="small">Mirai School of Technology</div>
+  <!-- BASIC INFO -->
+  <section class="card">
+    <h2>Team Information</h2>
+    <p><b>Team ID:</b> <span id="teamId">—</span></p>
+    <p><b>Team Name:</b> <span id="teamName">—</span></p>
+    <p><b>Status:</b> <span id="status">—</span></p>
+    <p><b>Attendance:</b> <span id="attendance">—</span></p>
+  </section>
 
-        <button onclick="location.href='admin-dashboard.html'">Dashboard</button>
-        <button onclick="location.href='attendance.html'">Attendance</button>
-        <button onclick="location.href='qr-scanner.html'">QR Scanner</button>
-        <button onclick="location.href='settings.html'">Settings</button>
+  <!-- LEADER -->
+  <section class="card">
+    <h2>Leader Details</h2>
 
-        <div class="logout-box">
-            <button onclick="logoutAdmin()">Logout</button>
-        </div>
-    </aside>
+    <div class="grid-2">
+      <p><b>Name:</b> <span id="leaderName"></span></p>
+      <p><b>Email:</b> <span id="leaderEmail"></span></p>
+      <p><b>Phone:</b> <span id="leaderPhone"></span></p>
+      <p><b>Gender:</b> <span id="leaderGender"></span></p>
+      <p><b>Year:</b> <span id="leaderYear"></span></p>
+      <p><b>Stream:</b> <span id="leaderStream"></span></p>
+      <p><b>College:</b> <span id="leaderCollege"></span></p>
+      <p><b>University:</b> <span id="leaderUniversity"></span></p>
+    </div>
 
-    <main class="main">
+    <p>
+      <b>LinkedIn:</b>
+      <a id="leaderLinkedIn" href="#" target="_blank">Open</a>
+    </p>
 
-        <h1>Team Details</h1>
+    <p>
+      <b>GitHub:</b>
+      <a id="leaderGithub" href="#" target="_blank">Open</a>
+    </p>
 
-        <div class="card" id="t-info">
-            Loading team details…
-        </div>
+    <button id="viewIdBtn" class="admin-btn">View ID / Bonafide</button>
+  </section>
 
-    </main>
-</div>
+  <!-- MEMBERS -->
+  <section class="card">
+    <h2>Team Members</h2>
+    <div id="membersList"></div>
+  </section>
 
+  <!-- IDEA -->
+  <section class="card">
+    <h2>Idea Details</h2>
+    <p><b>Title:</b> <span id="ideaTitle"></span></p>
+    <p><b>Description:</b> <span id="ideaDesc"></span></p>
+    <p>
+      <b>Video:</b>
+      <a id="ideaVideo" href="#" target="_blank">Open Video</a>
+    </p>
+  </section>
+
+  <!-- ACTIONS -->
+  <section class="card">
+    <h2>Attendance</h2>
+    <button onclick="markPresent()" class="admin-btn">Mark Present</button>
+    <button onclick="undoAttendance()" class="admin-btn danger">Undo</button>
+  </section>
+
+</main>
+
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+
+<script src="js/firebase-config.js"></script>
+<script src="js/utils.js"></script>
 <script src="js/team-details.js"></script>
 
 </body>

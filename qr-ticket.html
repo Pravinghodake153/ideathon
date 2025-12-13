@@ -1,136 +1,305 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>QR Ticket | NextXL Ideathon</title>
+  <meta charset="UTF-8">
+  <title>NextXL Ideathon – Entry Ticket</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
 
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
   <style>
-    :root{
-      --navy:#1E3A8A;
-      --blue:#3B82F6;
-      --bg:#f8fafc;
-      --card:#ffffff;
-      --muted:#475569;
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(180deg,#f9e3f8,#06f1688c);
+      padding: 28px;
     }
-    body{font-family:'Poppins',sans-serif;background:var(--bg);margin:0;padding:20px; color:#0f172a;}
-    .container{max-width:900px;margin:18px auto;}
-    .top {display:flex;align-items:center;gap:16px;margin-bottom:14px;}
-    .logo {width:68px;height:68px;object-fit:contain;border-radius:8px;background:#fff;padding:8px;box-shadow:0 4px 14px rgba(2,6,23,0.06);}
-    h1{margin:0;color:var(--navy);font-size:20px;}
-    .meta{color:var(--muted);font-size:13px;}
+    .ticket-watermark {
+      position: absolute;
+      display: flex;
+      justify-self: center;
+      align-items: center;
+      border-radius: 1em;
+      margin-top: 100px;
+      opacity: 0.08;
+      width:380px;
+      z-index: 0;
+    }
 
-    .ticket {background:linear-gradient(135deg,var(--navy),var(--blue)); padding:18px;border-radius:12px;color:#fff;display:flex;gap:18px;align-items:center;}
-    .ticket-left{flex:1;background:rgba(255,255,255,0.06);padding:14px;border-radius:8px;}
-    .ticket-right{width:220px;display:flex;flex-direction:column;align-items:center;gap:10px;background:rgba(255,255,255,0.04);padding:12px;border-radius:8px;}
+    .ticket-wrapper {
+      max-width: 980px;
+      margin: 18px auto;
+    }
 
-    .label{font-size:12px;opacity:0.9}
-    .value{font-weight:600;font-size:16px;margin-top:6px}
-    .small {font-size:13px;color:#eef6ff;margin-top:6px}
+    .ticket-card {
+      position: relative;
+      border-radius: 18px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(237, 237, 242, 0.934), rgba(226, 227, 230, 0.669));
+      box-shadow: 0 24px 60px rgba(11,92,255,0.08);
+      border: 1px solid rgba(11,92,255,0.06);
+    }
 
-    .actions{margin-top:14px;display:flex;gap:8px}
-    .btn{padding:10px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:600}
-    .btn-light{background:#fff;color:var(--navy)}
-    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.18);color:#fff}
+    /* Decorative background (settings image will be applied into #ticketBg) */
+    .ticket-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.12;
+      filter: blur(1px) saturate(0.9);
+      z-index: 0;
+    }
 
-    .info-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
-    .info-card{background:rgba(255,255,255,0.06);padding:10px;border-radius:8px;min-width:150px}
+    /* soft overlay gradient */
+    .ticket-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(11,92,255,0.02), rgba(6,24,66,0.01));
+      z-index: 1;
+      pointer-events: none;
+    }
 
-    .notice{margin-top:12px;color:#fff;background:rgba(0,0,0,0.12);padding:10px;border-radius:8px;font-size:13px}
-    .error{color:#ef4444;background:#fff3f2;padding:10px;border-radius:8px;margin-top:12px}
-    .muted{color:#e6eefc;font-size:13px}
+    .ticket-content {
+      position: relative;
+      z-index: 2;
+      padding: 28px;
+    }
 
-    /* Download preview style for html2canvas */
-    #ticketCard { width:100%; transform-origin:top left; }
-  </style>
+    .ticket-header {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom: 18px;
+    }
+
+    .event-box {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .event-badge {
+      background: linear-gradient(90deg,#0b5cff,#1f66ff);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      box-shadow: 0 8px 30px rgba(11,92,255,0.08);
+    }
+
+    .ticket-header .meta {
+      text-align: left;
+    }
+    .ticket-header h1 {
+      margin: 0;
+      font-size: 20px;
+      color: #0b3d91;
+      letter-spacing: .2px;
+    }
+    .ticket-header p {
+      margin: 2px 0 0;
+      color: #4a5568;
+      font-size: 13px;
+    }
+
+    .ticket-grid {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    .ticket-info p {
+      margin: 6px 0;
+      font-size: 15px;
+      color: #1f2937;
+    }
+    .field-label { color: #54618a; font-size: 12px; display:block; margin-bottom:4px; }
+    .field-value { font-weight:600; color:#0b3d91; }
+
+    /* members list (colorful blobs) */
+    #membersList { margin-top:8px; padding-left: 0; list-style:none; display:block; }
+    #membersList li {
+      padding:12px 14px;
+      margin-bottom:10px;
+      border-radius:12px;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      align-items:flex-start;
+      color: #0b2440;
+      box-shadow: 0 8px 20px rgba(11,92,255,0.06);
+      border: 1px solid rgba(11,92,255,0.04);
+      background: linear-gradient(135deg, rgba(255,255,255,0.6), rgba(250,252,255,0.85));
+      transition: transform .12s ease, box-shadow .12s ease;
+    }
+    #membersList li:hover { transform: translateY(-4px); box-shadow: 0 18px 36px rgba(11,92,255,0.08); }
+    #membersList li .member-name { font-weight:700; color:#0b3d91; font-size:14px; }
+    #membersList li .member-meta { font-size:12px; color:#40506b; opacity:0.9; }
+    /* alternate colorful accents */
+    #membersList li:nth-child(odd) { background: linear-gradient(135deg,#eef6ff,#f6fbff); }
+    #membersList li:nth-child(even) { background: linear-gradient(135deg,#fff7f2,#fff6fb); }
+    #membersList li.leader {
+      background: linear-gradient(135deg,#e8f8f1,#f0fff8);
+      border: 1px solid rgba(16,185,129,0.08);
+    }
+
+    /* QR box */
+    .qr-box {
+      text-align: center;
+      padding: 14px;
+      border-radius: 12px;
+      background: linear-gradient(180deg,#ffffff,#f4f8ff);
+      border: 1px solid rgba(11,92,255,0.04);
+      box-shadow: 0 8px 22px rgba(11,92,255,0.06);
+    }
+    #qrCode { display:inline-block; padding:8px; border-radius:10px; background: white; }
+    .qr-caption { margin-top:8px; font-size:12px; color:#55607a; }
+
+    .status-badge {
+      display:inline-block;
+      padding:6px 10px;
+      border-radius:999px;
+      font-weight:700;
+      font-size:12px;
+      color:#fff;
+    }
+    .status-pending { background:#f59e0b; }
+    .status-accepted { background:#10b981; }
+    .status-rejected { background:#ef4444; }
+
+    .ticket-footer {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px dashed rgba(11,92,255,0.08);
+      font-size: 13px;
+      text-align: center;
+      color: #55607a;
+    }
+
+    .actions {
+      text-align: center;
+      margin-top: 18px;
+      display:flex;
+      gap: 12px;
+      justify-content:center;
+    }
+    .actions button {
+      background: linear-gradient(90deg,#0b5cff,#1f66ff);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(11,92,255,0.08);
+    }
+
+    @media print {
+      .actions { display: none; }
+    }
+
+    @media (max-width:780px) {
+      .ticket-grid { grid-template-columns: 1fr; }
+      .ticket-header { flex-direction: column; align-items:flex-start; gap:8px; }
+    }
+
+    /* THEME VARIANTS */
+    body.theme-dark {
+      background: linear-gradient(180deg,#0f1724,#071028);
+      color: #e6eefb;
+    }
+    body.theme-dark .ticket-card {
+      background: linear-gradient(180deg,#0f1724,#0a1626);
+      border-color: rgba(255,255,255,0.04);
+      color: #e6eefb;
+    }
+    body.theme-dark .event-badge { background: linear-gradient(90deg,#334ee6,#1b4bd6); }
+    body.theme-dark .ticket-footer { color: #b8c7e6; border-top-color: rgba(255,255,255,0.04); }
+
+    body.theme-mirai {
+      background: linear-gradient(180deg,#f3f8ff,#eef6ff);
+    }
+    body.theme-mirai .ticket-card {
+      background: linear-gradient(180deg,#ffffff,#f0fbff);
+      border-color: rgba(13,76,188,0.06);
+    }
+    body.theme-mirai .event-badge { background: linear-gradient(90deg,#00c6ff,#0072ff); }
+    body.theme-mirai .ticket-footer { color: #314b6b; }
+     </style>
 </head>
 <body>
 
-  <div class="container">
-    <div class="top">
-      <img src="images/logo.png" class="dynamic-logo" style="width:60px;margin-bottom:10px" class="logo" alt="logo">
-      <div>
-        <h1>NextXL Ideathon — Ticket</h1>
-        <div class="meta">Mirai School of Technology, Bengaluru</div>
-      </div>
-    </div>
+<div class="ticket-wrapper">
 
-    <div id="contentArea">
-      <div id="loading" class="muted">Loading ticket…</div>
+  <div id="ticketCard" class="ticket-card">
 
-      <div id="ticketWrapper" style="display:none">
-        <!-- Ticket card (this area will be screenshot/downloaded) -->
-        <div id="ticketCard" class="ticket">
-          <div class="ticket-left">
-            <div class="label">Event</div>
-            <div class="value" id="eventName">NextXL Ideathon</div>
-            <div class="small" id="eventWhen">Date & Time — editable in settings</div>
+    <div id="ticketBg" class="ticket-bg"></div>
 
-            <div class="info-row">
-              <div class="info-card">
-                <div class="label">Team</div>
-                <div class="value" id="teamName">Team Name</div>
-                <div class="muted" id="teamIdText">Team ID: 250000</div>
-              </div>
+    <img id="ticketWatermark" src="images/Mirai-logo.jpeg"  class="ticket-watermark" alt="Mirai Logo">
 
-              <div class="info-card">
-                <div class="label">Leader</div>
-                <div class="value" id="leaderName">Leader Name</div>
-                <div class="muted" id="leaderContact">email | phone</div>
-              </div>
+    <div class="ticket-content">
 
-              <div class="info-card">
-                <div class="label">Members</div>
-                <div class="muted" id="membersList">Member names</div>
-              </div>
-            </div>
-
-            <div style="margin-top:10px">
-              <div class="label">Idea</div>
-              <div class="value" id="ideaTitle">Idea Title</div>
-              <div class="muted" id="ideaDesc" style="margin-top:8px">Idea description goes here</div>
-            </div>
-
-            <div class="notice" id="statusNotice">Status: Pending</div>
-          </div>
-
-          <div class="ticket-right">
-            <div id="qrcode"></div>
-            <div class="muted">Scan for admin check-in</div>
-            <div class="small" id="qrHint">Only admin can access full details</div>
+      <div class="ticket-header">
+        <div class="event-box">
+          <div class="event-badge">NEXTXL 2025</div>
+          <div class="meta">
+            <h1 id="eventName">NextXL Ideathon</h1>
+            <p id="eventPlace">Mirai School of Technology, Bengaluru</p>
+            <p id="eventDateTime">—</p>
           </div>
         </div>
-
-        <div class="actions" style="margin-top:12px">
-          <button class="btn btn-light" id="downloadBtn">Download Ticket</button>
-          <button class="btn btn-ghost" id="printBtn">Print</button>
-          <button class="btn btn-ghost" id="regenBtn">Regenerate QR</button>
+        <div id="statusContainer" style="text-align:right;">
+          <span id="statusBadge" class="status-badge status-pending">PENDING</span>
         </div>
       </div>
-
-      <div id="errorBox" style="display:none" class="error"></div>
+ 
+      <div class="ticket-grid">
+ 
+        <div class="ticket-info">
+          <p><span class="field-label">Team Name</span><span class="field-value" id="teamName"></span></p>
+          <p><span class="field-label">Team ID</span><span class="field-value" id="teamId"></span></p>
+          <p><span class="field-label">Leader</span><span class="field-value" id="leaderName"></span></p>
+          <p><span class="field-label">Leader College</span><span class="field-value" id="collegeName"></span></p>
+          <p><span class="field-label">Leader University</span><span class="field-value" id="universityName"></span></p>
+          <div style="margin-top:10px;">
+            <span class="field-label">Team Members</span>
+            <p id="membersText" class="field-value" style="font-weight:600; font-size:13px; margin:6px 0 0;">—</p>
+          </div>
+        </div>
+ 
+        <div class="qr-box">
+          <div id="qrCode" aria-label="Team QR code"></div>
+          <div class="qr-caption">Scan at entry</div>
+        </div>
+ 
+      </div>
+ 
+      <div class="ticket-footer">
+         Please carry this ticket (digital/print) during entry.
+      </div>
+ 
     </div>
   </div>
+ 
+  <div class="actions">
+    <button onclick="window.print()">Print Ticket</button>
+    <button onclick="downloadTicket()">Download</button>
+  </div>
+ 
+ </div>
+ 
+ <!-- Libraries -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
-  <!-- External libs: QR generator + html2canvas -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<!-- Firebase -->
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
 
+<script src="js/firebase-config.js"></script>
+<script src="js/qr-ticket.js"></script>
 
-
-  <!-- Firebase libs + config + utils -->
-  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
-
-  <script src="js/firebase-config.js"></script>
-  <script src="js/utils.js"></script>
-
-  <!-- Guard: admin-only -->
-  <script> loadEventLogo(); </script>
-
-  <!-- Ticket logic -->
-  <script src="js/qr-ticket.js"></script>
 </body>
 </html>

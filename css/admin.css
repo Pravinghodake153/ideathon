@@ -1,259 +1,533 @@
-/* ===========================
-   ADMIN PANEL UI (Mirai Theme)
-   =========================== */
+/* ================================
+   ADMIN PANEL – GLOBAL STYLES
+   ================================ */
 
-:root {
-  --navy:#1E3A8A;
-  --blue:#3B82F6;
-  --bg:#f1f5f9;
-  --card:#ffffff;
-  --text:#0f172a;
-  --muted:#475569;
+* {
+  box-sizing: border-box;
 }
 
-/* layout */
 body {
-  margin:0;
-  padding:0;
-  font-family:"Poppins",sans-serif;
-  background:var(--bg);
-  color:var(--text);
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  background: #f4f6fb;
+  color: #1f2937;
 }
 
-.app {
-  display:flex;
-  height:100vh;
+/* ================================
+   HEADER
+   ================================ */
+
+.admin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  background: #0b3d91;
+  color: white;
 }
 
-.sidebar {
-  width:260px;
-  padding:20px;
-  background:linear-gradient(180deg,var(--navy),var(--blue));
-  color:#fff;
-  box-sizing:border-box;
-  display:flex;
-  flex-direction:column;
-  position:relative;
+.admin-header h1 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
 }
 
-.sidebar img {
-  width:70px;
-  height:70px;
-  object-fit:contain;
-  margin-bottom:10px;
+.admin-actions {
+  display: flex;
+  gap: 10px;
 }
 
-.sidebar h2 {
-  margin:0;
-  font-size:22px;
+.admin-btn {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  background: #ffffff;
+  color: #0b3d91;
+  font-size: 14px;
 }
 
-.small {
-  font-size:13px;
-  opacity:0.85;
-  margin-bottom:16px;
+.admin-btn.danger {
+  background: #e53935;
+  color: #fff;
 }
 
-.sidebar button {
-  width:100%;
-  padding:10px 12px;
-  font-size:15px;
-  border:none;
-  background:#fff;
-  color:var(--navy);
-  border-radius:10px;
-  cursor:pointer;
-  margin-bottom:10px;
-  font-weight:600;
+/* ================================
+   MAIN CONTENT
+   ================================ */
+
+.admin-content {
+  padding: 2px 10px;
 }
 
-.sidebar button:hover {
-  background:#e0e7ff;
+/* ================================
+   FILTER BAR
+   ================================ */
+
+.filter-bar {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
 }
 
-.logout-box {
-  margin-top:auto;
+.filter-bar select,
+.filter-bar button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #cfd6ec;
+  font-family: inherit;
+  background: white;
+  cursor: pointer;
 }
 
-/* main area */
-.main {
-  flex:1;
-  padding:22px;
-  overflow:auto;
-}
-
-.topbar {
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  margin-bottom:18px;
-}
-
-.topbar h1 {
-  margin:0;
-  color:var(--navy);
-  font-size:24px;
-}
-
-/* search + filter */
-.search {
-  padding:10px 12px;
-  border:1px solid #cbd5e1;
-  border-radius:10px;
-  min-width:260px;
-  font-size:15px;
-}
-
-.filter {
-  padding:10px 12px;
-  border-radius:10px;
-  border:1px solid #cbd5e1;
-  font-size:15px;
-}
-
-.btn {
-  padding:10px 14px;
-  border:none;
-  border-radius:10px;
-  font-size:14px;
-  cursor:pointer;
-  font-weight:600;
-}
-
-.btn-primary {
-  background:var(--navy);
-  color:white;
-}
-
-.btn-primary:hover {
-  background:#0b1e63;
-}
-
-.btn-ghost {
-  background:white;
-  color:var(--navy);
-  border:1px solid #cbd5e1;
-}
-
-/* card + table */
-.card {
-  background:var(--card);
-  padding:16px;
-  border-radius:12px;
-  box-shadow:0 6px 20px rgba(2,6,23,0.07);
-}
+/* ================================
+   TABLE
+   ================================ */
 
 table {
-  width:100%;
-  border-collapse:collapse;
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+thead {
+  background: #eaf0ff;
 }
 
 th, td {
-  padding:10px 8px;
-  text-align:left;
-  border-bottom:1px solid #e2e8f0;
-  font-size:14px;
+  padding: 14px;
+  text-align: left;
+  font-size: 14px;
 }
 
 th {
-  color:var(--navy);
-  font-weight:600;
+  font-weight: 600;
+  color: #0b3d91;
 }
 
-.status-pending { color:#f59e0b; font-weight:600; }
-.status-selected { color:#16a34a; font-weight:600; }
-.status-rejected { color:#ef4444; font-weight:600; }
-
-/* action buttons inline */
-.right-actions {
-  display:flex;
-  gap:8px;
-  flex-wrap:wrap;
+tr:not(:last-child) {
+  border-bottom: 1px solid #e6e9f4;
 }
 
-/* modal */
-.modal-backdrop {
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,0.4);
-  display:none;
-  align-items:center;
-  justify-content:center;
-  z-index:50;
+.status-badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
 }
 
-.modal {
-  background:white;
-  width:900px;
-  max-width:95%;
-  padding:20px;
-  border-radius:12px;
-  box-shadow:0 8px 40px rgba(0,0,0,0.3);
+.status-pending {
+  background: #fff3cd;
+  color: #856404;
 }
 
-.modal h3 {
-  margin:0;
-  color:var(--navy);
+.status-accepted {
+  background: #d4edda;
+  color: #155724;
 }
 
-.close-btn {
-  float:right;
-  font-size:20px;
-  cursor:pointer;
-  color:var(--muted);
+.status-rejected {
+  background: #f8d7da;
+  color: #721c24;
 }
 
-.grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:14px;
+/* ================================
+   ACTION BUTTONS
+   ================================ */
+
+.action-btn {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  margin-right: 4px;
 }
 
-.row {
-  background:#f8fafc;
-  padding:12px;
-  border-radius:10px;
+.view-btn {
+  background: #0b5cff;
+  color: white;
 }
 
-/* QR Ticket Page elements */
-.ticket {
-  background:linear-gradient(135deg,var(--navy),var(--blue));
-  color:white;
-  padding:18px;
-  border-radius:14px;
-  display:flex;
-  gap:18px;
-  align-items:flex-start;
+.delete-btn {
+  background: #e53935;
+  color: white;
 }
 
-.ticket-left {
-  flex:1;
-  background:rgba(255,255,255,0.06);
-  padding:14px;
-  border-radius:10px;
+/* ---------- Action button variants (used across dashboard, attendance, qr-scanner) ---------- */
+.btn-primary {
+  background: linear-gradient(90deg,#0b5cff,#1f66ff);
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(11,92,255,0.12);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(11,92,255,0.14); }
+
+.btn-secondary {
+  background: linear-gradient(90deg,#e6eefc,#f4f8ff);
+  color: #0b3d91;
+  border: 1px solid rgba(11,92,255,0.08);
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn-secondary:hover { filter: brightness(.98); }
+
+.btn-danger {
+  background: linear-gradient(90deg,#ff5a5a,#e53935);
+  color: #fff;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.btn-danger:hover { transform: translateY(-1px); }
+
+/* ================================
+   SETTINGS PAGE
+   ================================ */
+
+.settings-card {
+  background: white;
+  padding: 22px;
+  border-radius: 16px;
+  margin-bottom: 20px;
+  box-shadow: 0 8px 22px rgba(0,0,0,0.08);
 }
 
-.ticket-right {
-  width:220px;
-  padding:14px;
-  background:rgba(255,255,255,0.1);
-  border-radius:10px;
-  text-align:center;
+.settings-card h2 {
+  margin-top: 0;
+  color: #0b3d91;
 }
 
-.notice {
-  margin-top:10px;
-  padding:10px;
-  background:rgba(0,0,0,0.15);
-  border-radius:10px;
-  color:white;
-  font-size:14px;
+.settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+  gap: 14px;
 }
 
-/* Responsive */
-@media(max-width:700px){
-  .app{flex-direction:column;}
-  .sidebar{width:100%;height:auto;}
-  .grid{grid-template-columns:1fr;}
-  .ticket{flex-direction:column;}
+.settings-grid input,
+.settings-grid select {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid #cfd6ec;
+  font-family: inherit;
+}
+
+/* ---------- Team details card (attendance) ---------- */
+.team-card {
+  background: white;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 12px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+  border: 1px solid rgba(12,45,102,0.04);
+}
+.team-card h3 { margin: 0 0 8px 0; color: #0b3d91; }
+
+/* ================================
+   THEMES
+   (fixed selectors: target body.theme-*)
+   ================================ */
+
+/* DARK THEME */
+body.theme-dark {
+  background: #0b1220; /* darker global background for admin pages */
+  color: #dfe9ff;
+}
+
+/* header, sidebar, main surface adjustments */
+body.theme-dark .admin-header {
+  background: linear-gradient(90deg,#07112b,#0b2548);
+  color: #e6eefb;
+}
+body.theme-dark .admin-sidebar {
+  background: linear-gradient(180deg,#03122d,#082049);
+  color: #cfe3ff;
+  border-right-color: rgba(255,255,255,0.03);
+}
+body.theme-dark .admin-main {
+  background: #071226;
+  color: #dbe9ff;
+}
+
+/* tables and cards */
+body.theme-dark table {
+  background: #0f1724;
+  color: #e6eefb;
+}
+body.theme-dark .table-card,
+body.theme-dark .settings-card,
+body.theme-dark .card {
+  background: #0b1626;
+  color: #dbe9ff;
+  border-color: rgba(255,255,255,0.03);
+  box-shadow: 0 10px 25px rgba(2,6,23,0.6);
+}
+
+/* table header & rows */
+body.theme-dark thead {
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+}
+body.theme-dark th { color: #bcd4ff; }
+body.theme-dark td { color: #cfe3ff; }
+body.theme-dark .table-card tbody tr:hover td {
+  background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.03));
+}
+
+/* buttons and actions */
+body.theme-dark .admin-btn {
+  background: #0f2a55;
+  color: #e6eefb;
+  border: 1px solid rgba(255,255,255,0.04);
+}
+body.theme-dark .admin-btn.danger {
+  background: linear-gradient(90deg,#c24343,#a02525);
+  color: #fff;
+}
+body.theme-dark .action-btn,
+body.theme-dark .view-btn {
+  box-shadow: none;
+}
+
+/* sidebar links */
+body.theme-dark .admin-sidebar nav a {
+  color: #dbe9ff;
+}
+body.theme-dark .admin-sidebar nav a.active,
+body.theme-dark .admin-sidebar nav a:hover {
+  background: rgba(255,255,255,0.04);
+}
+
+/* status badges keep contrast */
+body.theme-dark .status-pending { background: #3b2f00; color: #ffdf8a; }
+body.theme-dark .status-accepted { background: #063b22; color: #8ff3c0; }
+body.theme-dark .status-rejected { background: #4a1515; color: #ffc6c6; }
+
+/* MIRAI THEME (scoped to body.theme-mirai) */
+body.theme-mirai {
+  background: linear-gradient(180deg,#f3f8ff,#eef6ff);
+}
+body.theme-mirai .admin-main { background: linear-gradient(180deg,#ffffff,#f6fbff); }
+body.theme-mirai .admin-sidebar { background: linear-gradient(180deg,#08306a,#0b3d91); }
+
+/* ===== ADMIN LAYOUT ===== */
+
+.admin-wrapper {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.admin-sidebar {
+  width: 250px;
+  background: #0b3d91;
+  color: white;
+  padding: 10px;
+  position: sticky;
+  top: 0;
+  background: linear-gradient(180deg,#08306a,#0b3d91);
+  box-shadow: 0 8px 30px rgba(3,10,46,0.12);
+  border-right: 1px solid rgba(255,255,255,0.04);
+}
+
+.admin-sidebar .brand {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.admin-sidebar img {
+  width: 80px;
+  margin-bottom: 10px;
+}
+
+.admin-sidebar nav a {
+  display: block;
+  padding: 12px 14px;
+  margin-bottom: 6px;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.admin-sidebar nav a:hover,
+.admin-sidebar nav a.active {
+  background: rgba(255,255,255,0.2);
+}
+
+.admin-sidebar .logout {
+  margin-top: 20px;
+  background: #e53935;
+}
+
+/* Main */
+.admin-main {
+  flex: 1;
+  background: #f4f6fb;
+  padding: 24px;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.top-actions {
+  display: flex;
+  gap: -10px;
+}
+
+.top-actions select,
+.top-actions button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #cfd6ec;
+  cursor: pointer;
+  background: #fff;
+  border: 1px solid rgba(12,45,102,0.06);
+  box-shadow: 0 6px 18px rgba(3,10,46,0.04);
+}
+
+/* Table Card */
+.table-card {
+  background: white;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.table-card table tr:nth-child(even) td {
+  background: rgba(11,92,255,0.02);
+}
+
+.table-card tbody tr:hover td {
+  background: linear-gradient(90deg, rgba(11,92,255,0.02), rgba(11,92,255,0.04));
+  transform: translateY(-2px);
+}
+
+.table-card th, .table-card td {
+  font-size: 13px;
+}
+
+/* Status badge mapping */
+.status-badge {
+  display: inline-block;
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.status-pending { background: #fff7e6; color: #b06a00; }
+.status-accepted { background: #e6fbef; color: #0b6c2f; }
+.status-rejected { background: #ffecec; color: #8b1c1c; }
+
+/* Action buttons */
+button.view-btn { background: linear-gradient(90deg,#0b5cff,#1f66ff); color: #fff; padding: 8px 10px; border-radius: 8px; }
+button.delete-btn { background: linear-gradient(90deg,#ff5a5a,#e53935); color: #fff; padding: 8px 10px; border-radius: 8px; }
+
+/* QR Scanner overlay & responsiveness */
+#qr-reader-wrap {
+  position: relative;
+  margin-top: 14px;
+}
+#qr-reader {
+  width: 80%;
+  height: auto;
+  height: 50%;
+  min-height: 270px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* overlay sits above the camera view */
+#qr-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: block;
+}
+
+/* scanning moving line */
+#qr-overlay.scanning .scan-line {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(16,185,129,0), rgba(16,185,129,0.9), rgba(16,185,129,0));
+  top: 0%;
+  animation: scanMove 2s linear infinite;
+  box-shadow: 0 4px 18px rgba(16,185,129,0.35);
+  border-radius: 2px;
+}
+@keyframes scanMove {
+  0% { top: 6%; }
+  100% { top: 94%; }
+}
+
+/* brief green flash on success */
+#qr-overlay .success-flash {
+  position: absolute;
+  inset: 0;
+  background: rgba(16,185,129,0.06);
+  opacity: 0;
+  transition: opacity .18s ease;
+  pointer-events: none;
+}
+#qr-overlay.flash-success .success-flash {
+  opacity: 1;
+  transition: opacity .18s ease;
+}
+
+/* QR controls spacing */
+.qr-controls {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* Switch-camera button variant */
+.btn-switch {
+  background: linear-gradient(90deg,#11c26d,#06a86b);
+  color: #fff;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 8px 22px rgba(6,168,107,0.12);
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.btn-switch:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(6,168,107,0.14); }
+
+/* responsive tweaks */
+@media (max-width: 900px) {
+  #qr-reader { min-height: 220px; }
+  .qr-box { width: 100% !important; }
+  .qr-controls { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+  .team-card { margin-top:12px; }
+}
+@media (max-width: 480px) {
+  #qr-reader { min-height: 180px; }
+  .scan-line { height: 2px; }
+}
+
+/* Responsive improvements */
+@media (max-width: 900px) {
+  .admin-sidebar { width: 64px; }
+  .admin-sidebar nav a { font-size: 12px; padding: 10px; }
 }

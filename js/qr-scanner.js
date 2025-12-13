@@ -1,162 +1,238 @@
-let qrScanner;
-let cameraList = [];
-let currentCameraId = null;
+let qrScanner = null;
+let cameras = [];
+let currentCam = 0;
 let lastTeamId = null;
 
-// Start real-time scanner
+/* -----------------------------
+   Helpers: overlay animations
+------------------------------*/
+const qrOverlay = () => document.getElementById("qr-overlay");
+function startScanAnimation() {
+  const o = qrOverlay();
+  if (!o) return;
+  o.classList.remove("flash-success");
+  o.classList.add("scanning");
+}
+function stopScanAnimation() {
+  const o = qrOverlay();
+  if (!o) return;
+  o.classList.remove("scanning");
+}
+function playSuccessFlash() {
+  const o = qrOverlay();
+  if (!o) return;
+  o.classList.remove("scanning");
+  o.classList.add("flash-success");
+  // remove after short delay
+  setTimeout(() => { o.classList.remove("flash-success"); }, 900);
+}
+
+/* -----------------------------
+   Start Camera
+------------------------------*/
 async function startScanner() {
+  document.getElementById("scanMsg").textContent = "";
 
-    // DO NOT HIDE START BUTTON ANYMORE
-    // document.getElementById("startCamBtn").classList.add("hidden");
+  if (!qrScanner) {
+    qrScanner = new Html5Qrcode("qr-reader");
+  }
 
-    // Hide retry (only if needed)
-    document.getElementById("retryBtn").classList.add("hidden");
-
-    if (!qrScanner)
-        qrScanner = new Html5Qrcode("qr-reader");
-
-    try {
-        cameraList = await Html5Qrcode.getCameras();
-        if (!cameraList.length) {
-            alert("No camera found.");
-            return;
-        }
-
-        // Pick the first camera if no selection exists
-        if (!currentCameraId)
-            currentCameraId = cameraList[0].id;
-
-        // ALWAYS SHOW switch camera button
-        document.getElementById("switchCamBtn").classList.remove("hidden");
-
-        await qrScanner.start(
-            currentCameraId,
-            {
-                fps: 12,
-                qrbox: { width: 250, height: 250 },
-                aspectRatio: 1.0
-            },
-            decodedText => handleQR(decodedText),
-            errorMessage => {}
-        );
-
-    } catch (err) {
-        console.error(err);
-
-        // Show retry + allow restart
-        document.getElementById("retryBtn").classList.remove("hidden");
-
-        alert("Camera permission denied or unavailable.");
+  try {
+    cameras = await Html5Qrcode.getCameras();
+    if (!cameras.length) {
+      showMsg("No camera found", true);
+      return;
     }
+
+    if (cameras.length > 1) {
+      const sb = document.getElementById("switchBtn");
+      if (sb) sb.style.display = "inline-block";
+    }
+
+    // Start scanning with responsive constraints
+    const config = {
+      fps: 12,
+      qrbox: function(viewfinderWidth, viewfinderHeight) {
+        // qrbox is square; use 70% of smaller dimension, capped
+        const side = Math.min(viewfinderWidth, viewfinderHeight) * 0.7;
+        return { width: Math.min(480, side), height: Math.min(480, side) };
+      },
+      aspectRatio: 1.0
+    };
+
+    // Start overlay animation
+    startScanAnimation();
+
+    await qrScanner.start(
+      cameras[currentCam].id,
+      config,
+      onScanSuccess,
+      (error) => {
+        // optional per-frame decode errors - ignore
+      }
+    );
+  } catch (err) {
+    showMsg("Camera permission denied or unavailable", true);
+    stopScanAnimation();
+  }
 }
 
-
-// Stop scanner before loading details
-function stopScanner() {
-    if (qrScanner) {
-        qrScanner.stop().catch(() => {});
-    }
-}
-
-// Switch between front/back camera
+/* -----------------------------
+   Switch Camera
+------------------------------*/
 async function switchCamera() {
-    if (cameraList.length < 2) {
-        alert("Only one camera available.");
-        return;
-    }
+  if (!cameras.length || !qrScanner) return;
 
-    currentCameraId =
-        currentCameraId === cameraList[0].id
-            ? cameraList[1].id
-            : cameraList[0].id;
+  try {
+    await qrScanner.stop();
+  } catch (e) { /* ignore stop errors */ }
 
-    stopScanner();
-    startScanner();
+  currentCam = (currentCam + 1) % cameras.length;
+  // restart scanner on new camera
+  try {
+    await startScanner();
+  } catch (e) {
+    console.warn("Switch camera failed", e);
+  }
 }
 
-// QR decode handler
-function handleQR(data) {
+/* -----------------------------
+   QR Success
+------------------------------*/
+async function onScanSuccess(decodedText) {
+  // visual feedback
+  playSuccessFlash();
 
-    stopScanner();
+  // keep display message and stop briefly to avoid duplicate reads
+  try {
+    await qrScanner.pause(true); // pause scanning but keep camera running (Html5Qrcode supports pause/resume)
+  } catch (e) {
+    try { await qrScanner.stop(); } catch (e2) { /* ignore */ }
+  }
 
-    let teamId = null;
+  const teamId = decodedText.trim();
+  if (!teamId) {
+    showMsg("Invalid QR Code", true);
+    // resume after short delay
+    setTimeout(async () => { try { await qrScanner.resume(); startScanAnimation(); } catch(_){} }, 1200);
+    return;
+  }
 
-    // CASE 1: QR contains only the team id as string
-    if (!isNaN(data)) {
-        teamId = data.trim();
+  lastTeamId = teamId;
+  // show team details
+  loadTeam(teamId);
+
+  // Resume scanning after a short delay so user can act
+  setTimeout(async () => {
+    try {
+      if (qrScanner && qrScanner.getState && qrScanner.getState() === Html5QrcodeScannerState.PAUSED) {
+        await qrScanner.resume();
+      } else if (qrScanner && qrScanner.getState && qrScanner.getState() === Html5QrcodeScannerState.NOT_STARTED) {
+        // no-op
+      }
+      startScanAnimation();
+    } catch (_) {
+      // try restart if resume failed
+      try { await qrScanner.start(cameras[currentCam].id, { fps:12, qrbox:260 }, onScanSuccess); startScanAnimation(); } catch(__) {}
     }
-
-    // CASE 2: QR contains JSON (future-proof)
-    else {
-        try {
-            const json = JSON.parse(data);
-            if (json.teamId) teamId = json.teamId;
-        } catch (e) {}
-    }
-
-    if (!teamId) {
-        alert("Invalid QR Code Format");
-        startScanner();
-        return;
-    }
-
-    lastTeamId = teamId;
-    loadTeamDetailsFromQR(teamId);
+  }, 1400);
 }
 
-
-
-// Load full team details from Firestore
-async function loadTeamDetailsFromQR(teamId) {
+/* -----------------------------
+   Load Team
+------------------------------*/
+async function loadTeam(teamId) {
+  try {
     const doc = await db.collection("teams").doc(teamId).get();
-
     if (!doc.exists) {
-        alert("Team not found!");
-        startScanner();
-        return;
+      showMsg("Team not found", true);
+      return;
     }
 
     const t = doc.data();
 
-    document.getElementById("t_id").textContent = t.teamId;
-    document.getElementById("t_name").textContent = t.teamName;
-    document.getElementById("t_leader").textContent = t.leaderName;
-    document.getElementById("t_status").textContent = t.status;
-    document.getElementById("t_att").textContent = t.attendance ? "Present" : "Absent";
+    // small helper: pick first available key from object(s)
+    const pick = (obj, keys) => {
+      if (!obj) return "";
+      for (const k of keys) {
+        if (typeof obj[k] !== "undefined" && obj[k] !== null && obj[k] !== "") return obj[k];
+      }
+      return "";
+    };
+    const pickFrom = (sources, keys) => {
+      for (const src of sources) {
+        const v = pick(src, keys);
+        if (v) return v;
+      }
+      return "";
+    };
+
+    // leader may be nested or fields may be at root — try both
+    const leaderObj = t.leader || {};
+    const college = pickFrom([leaderObj, t], ["collegeName", "college", "college_name"]);
+    const university = pickFrom([leaderObj, t], ["universityName", "university", "university_name"]);
+
+    document.getElementById("t_id").textContent = t.teamId || teamId;
+    document.getElementById("t_name").textContent = t.teamName || "--";
+    document.getElementById("t_college").textContent = college || "--";
+    document.getElementById("t_university").textContent = university || "--";
+    document.getElementById("t_status").textContent = t.status || "--";
+    document.getElementById("t_att").textContent =
+      t.attendance ? "Present" : "Absent";
+
+    showMsg("Team loaded successfully");
+  } catch (err) {
+    showMsg(err.message, true);
+  }
 }
 
-// Mark Present
+/* -----------------------------
+   Mark Present
+------------------------------*/
 async function markPresent() {
-    if (!lastTeamId) return alert("Scan a team first.");
+  if (!lastTeamId) return showMsg("Scan team first", true);
 
-    await db.collection("teams").doc(lastTeamId).update({
-        attendance: true
-    });
+  await db.collection("teams").doc(lastTeamId).update({
+    attendance: true,
+    attendanceTime: new Date()
+  });
 
-    document.getElementById("t_att").textContent = "Present";
-    alert("Attendance marked!");
+  document.getElementById("t_att").textContent = "Present";
+  showMsg("Attendance marked");
 }
 
-// Undo attendance
+/* -----------------------------
+   Undo Attendance
+------------------------------*/
 async function undoAttendance() {
-    if (!lastTeamId) return;
+  if (!lastTeamId) return;
 
-    await db.collection("teams").doc(lastTeamId).update({
-        attendance: false
-    });
+  await db.collection("teams").doc(lastTeamId).update({
+    attendance: false
+  });
 
-    document.getElementById("t_att").textContent = "Absent";
-    alert("Attendance reset.");
+  document.getElementById("t_att").textContent = "Absent";
+  showMsg("Attendance undone");
 }
 
-// Reset UI and restart scanner
-function resetView() {
-    document.getElementById("t_id").textContent = "--";
-    document.getElementById("t_name").textContent = "--";
-    document.getElementById("t_leader").textContent = "--";
-    document.getElementById("t_status").textContent = "--";
-    document.getElementById("t_att").textContent = "--";
+/* -----------------------------
+   Reset
+------------------------------*/
+function resetScanner() {
+  lastTeamId = null;
+  document.querySelectorAll("#t_id,#t_name,#t_college,#t_university,#t_status,#t_att")
+    .forEach(el => el.textContent = "--");
 
-    lastTeamId = null;
-    startScanner();
+  if (qrScanner) {
+    qrScanner.stop().catch(() => {});
+  }
+}
+
+/* -----------------------------
+   Message Helper
+------------------------------*/
+function showMsg(msg, error = false) {
+  const el = document.getElementById("scanMsg");
+  el.textContent = msg;
+  el.style.color = error ? "#e53935" : "#2e7d32";
 }

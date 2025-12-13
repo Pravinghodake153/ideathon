@@ -1,97 +1,100 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>QR Scanner – NextXL Admin</title>
-    <link rel="stylesheet" href="css/admin.css">
+  <meta charset="UTF-8" />
+  <title>QR Scanner | NextXL Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- QR Scanner CDN -->
-    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/admin.css" />
 
-    <style>
-        #qr-reader {
-            width: 100%;
-            max-width: 350px;
-            margin-top: 15px;
-            border-radius: 8px;
-            overflow: hidden;
-            position: relative;
-        }
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
 
-        /* Scan animation line */
-        #qr-reader::after {
-            content: "";
-            position: absolute;
-            left: 0;
-            width: 100%;
-            height: 4px;
-            background: #00e676;
-            animation: scan 2s linear infinite;
-        }
-
-        @keyframes scan {
-            0% { top: 0; }
-            100% { top: 100%; }
-        }
-
-        .hidden { display: none; }
-        button { padding: 10px 15px; margin: 5px; border-radius: 6px; }
-
-        .blue { background: #0b57d0; color: white; }
-        .gray { background: #ccc; }
-        .orange { background: #ff9800; color: white; }
-    </style>
+  <!-- QR Scanner -->
+  <script src="https://unpkg.com/html5-qrcode"></script>
 </head>
 
-<body onload="requireAdmin(); loadEventLogo();">
+<body onload="requireAdmin()">
+    <div class="admin-layout">
 
-<div class="app">
+  <aside class="sidebar">
+    <!-- sidebar links -->
+  </aside>
 
-    <!-- SIDEBAR -->
-    <aside class="sidebar">
-        <img src="images/Mirai-logo.jpeg" id="dynamicLogo" alt="logo">
-        <h2>NextXL Admin</h2>
-        <div class="small">Mirai School of Technology</div>
+  <main class="admin-content">
+    <!-- page content -->
+  </main>
 
-        <button onclick="location.href='admin-dashboard.html'">Dashboard</button>
-        <button onclick="location.href='attendance.html'">Attendance</button>
-        <button style="background:#0b1e63;color:white;">QR Scanner</button>
-        <button onclick="location.href='settings.html'">Settings</button>
-
-        <div class="logout-box">
-            <button onclick="logoutAdmin()">Logout</button>
-        </div>
-    </aside>
-
-    <!-- MAIN -->
-    <main class="main">
-        <h1>QR Scanner</h1>
-        <p>Scan a team’s QR to view details and mark attendance.</p>
-
-        <button id="startCamBtn" class="blue" onclick="startScanner()">Start Camera</button>
-        <button id="switchCamBtn" class="gray hidden" onclick="switchCamera()">Switch Camera</button>
-        <button id="retryBtn" class="orange hidden" onclick="startScanner()">Retry Permission</button>
-
-        <div id="qr-reader"></div>
-
-        <!-- TEAM DETAILS -->
-        <h2>Team Details</h2>
-        <div id="teamBox">
-            <p><b>Team ID:</b> <span id="t_id">--</span></p>
-            <p><b>Team Name:</b> <span id="t_name">--</span></p>
-            <p><b>Leader:</b> <span id="t_leader">--</span></p>
-            <p><b>Status:</b> <span id="t_status">--</span></p>
-            <p><b>Attendance:</b> <span id="t_att">--</span></p>
-
-            <button class="blue" onclick="markPresent()">Mark Present</button>
-            <button class="gray" onclick="undoAttendance()">Undo</button>
-            <button class="orange" onclick="resetView()">Cancel</button>
-        </div>
-
-    </main>
 </div>
 
-<!-- Firebase Core -->
+
+<div class="admin-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="brand">
+      <img src="images/mirai-logo.jpeg" alt="Mirai">
+      <h3>NextXL Admin</h3>
+    </div>
+
+    <nav>
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="attendance.html">Attendance</a>
+      <a href="qr-scanner.html" class="active">QR Scanner</a>
+      <a href="settings.html">Settings</a>
+      <a href="#" onclick="logoutAdmin()" class="logout">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="admin-main">
+
+    <div class="topbar">
+      <h1>QR Scanner</h1>
+    </div>
+
+    <!-- CONTROLS -->
+    <div class="qr-controls">
+      <button class="btn-primary" id="startBtn" onclick="startScanner()">Start Camera</button>
+      <button class="btn-switch" id="switchBtn" onclick="switchCamera()" title="Switch Camera (toggle)">🔄 Switch Camera</button>
+      <button class="btn-danger" id="resetBtn" onclick="resetScanner()">Reset</button>
+    </div>
+
+    <!-- CAMERA (responsive) -->
+    <div id="qr-reader-wrap" style="max-width:720px; width:100%;">
+      <div id="qr-reader" class="qr-box" style="width:100%;"></div>
+      <!-- overlay for scan-line and success flash -->
+      <div id="qr-overlay" aria-hidden="true">
+        <div class="scan-line"></div>
+        <div class="success-flash"></div>
+      </div>
+    </div>
+
+    <!-- TEAM DETAILS -->
+    <div class="team-card">
+      <h3>Team Details</h3>
+
+      <p><strong>Team ID:</strong> <span id="t_id">--</span></p>
+      <p><strong>Team Name:</strong> <span id="t_name">--</span></p>
+      <p><strong>College:</strong> <span id="t_college">--</span></p>
+      <p><strong>University:</strong> <span id="t_university">--</span></p>
+      <p><strong>Status:</strong> <span id="t_status">--</span></p>
+      <p><strong>Attendance:</strong> <span id="t_att">--</span></p>
+
+      <div class="action-row">
+        <button class="btn-primary" onclick="markPresent()">Mark Present</button>
+        <button class="btn-danger" onclick="undoAttendance()">Undo</button>
+      </div>
+    </div>
+
+    <p id="scanMsg" class="status-msg"></p>
+
+  </main>
+</div>
+
+<!-- JS -->
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
 
@@ -104,7 +107,7 @@
 <!-- QR Scanner JS -->
 <script src="js/qr-scanner.js"></script>
 
-
 </body>
 </html>
+
 

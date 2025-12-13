@@ -1,143 +1,133 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Settings | NextXL Admin</title>
+  <meta charset="UTF-8">
+  <title>Settings – NextXL Ideathon</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
 
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/admin.css">
+
+  <style>
+    .settings-card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 28px rgba(0,0,0,0.08);
+    }
+
+    .settings-card h2 {
+      margin-top: 0;
+      color: #0b3d91;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+      gap: 14px;
+    }
+
+    .settings-grid input,
+    .settings-grid select {
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid #d4dcf1;
+      font-family: inherit;
+    }
+
+    .save-btn {
+      background: linear-gradient(135deg,#0b5cff,#003ecb);
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .theme-preview {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #555;
+    }
+  </style>
 </head>
+<body class="theme-bright">
 
-<body>
-<div class="app">
+<header class="admin-header">
+  <h1>Event Settings</h1>
+  <div class="admin-actions">
+    <button onclick="location.href='admin-dashboard.html'" class="admin-btn">
+      Back to Dashboard
+    </button>
+    <button onclick="logoutAdmin()" class="admin-btn danger">
+      Logout
+    </button>
+  </div>
+</header>
 
-  <!-- SIDEBAR -->
-  <aside class="sidebar">
-    <img src="images/Mirai-logo.jpeg" class="dynamic-logo" alt="logo">
+<main class="admin-content">
 
-    <h2>NextXL Admin</h2>
-    <div class="small">Mirai School of Technology</div>
-
-    <button onclick="location.href='admin-dashboard.html'">Dashboard</button>
-    <button onclick="location.href='attendance.html'">Attendance</button>
-    <button onclick="location.href='qr-scanner.html'">QR Scanner</button>
-    <button style="background:#0b1e63;color:white;">Settings</button>
-
-    <div class="logout-box">
-      <button onclick="logoutAdmin()">Logout</button>
+  <!-- EVENT DETAILS -->
+  <section class="settings-card">
+    <h2>Event Details</h2>
+    <div class="settings-grid">
+      <input id="siteTitle" placeholder="Site Title (e.g. NextXL IDEATHON 2025)">
+      <input id="eventName" placeholder="Event Name">
+      <input id="eventDate" type="date">
+      <input id="eventTime" type="time">
+      <input id="eventPlace" placeholder="Event Place">
     </div>
-  </aside>
+    <br>
+    <button class="save-btn" onclick="saveEventDetails()">Save Event Details</button>
+  </section>
 
-  <!-- MAIN -->
-  <main class="main">
+  <!-- TICKET WATERMARK (small center image) -->
+  <section class="settings-card">
+    <h2>Ticket Watermark Image</h2>
+    <input type="file" id="ticketWatermarkFile" accept="image/*">
+    <p class="theme-preview">Recommended: logo or watermark PNG with transparent background.</p>
+    <br>
+    <button class="save-btn" onclick="uploadTicketWatermark()">Upload Watermark</button>
+  </section>
 
-    <h1>Settings</h1>
-
-    <!-- 🔵 Event Settings -->
-    <div class="card" style="margin-bottom:20px;">
-      <h2 style="color:#1E3A8A;margin-top:0;">Event Settings</h2>
-
-      <label>Event Name</label>
-      <input id="eventName">
-
-      <label>Event Date</label>
-      <input type="date" id="eventDate">
-
-      <label>Event Time</label>
-      <input type="time" id="eventTime">
-
-      <label>Event Location</label>
-      <input id="eventLocation" placeholder="Eg: Mirai School of Technology, Bengaluru">
-
-      <label>Event Logo</label>
-      <input type="file" id="logoInput" accept="image/*">
-
-      <div style="margin-top:10px;">
-        <img id="logoPreview" src="images/logo.png" style="width:120px;border-radius:10px;background:#fff;padding:8px;">
+  <!-- THEMES -->
+  <section class="settings-card">
+    <h2>Themes</h2>
+    <div class="settings-grid">
+      <div>
+        <label>Dashboard Theme</label>
+        <select id="dashboardThemeSelect">
+          <option value="bright">Bright (Default)</option>
+          <option value="dark">Dark</option>
+          <option value="mirai">Mirai Theme</option>
+        </select>
       </div>
-
-      <button class="btn btn-primary" style="margin-top:14px;" onclick="saveEventSettings()">Save Event Settings</button>
-
-      <div id="eventMsg" class="muted" style="margin-top:10px;"></div>
-    </div>
-
-    <!-- 🟢 Admin Security (PIN Change) -->
-    <div class="card" style="margin-bottom:20px;">
-      <h2 style="color:#1E3A8A;margin-top:0;">Admin Security</h2>
-
-      <label>Old PIN</label>
-      <input id="oldPin" type="password" maxlength="6" placeholder="Enter current PIN">
-
-      <label>New PIN (6 digits)</label>
-      <input id="newPin" type="password" maxlength="6">
-
-      <button class="btn btn-primary" style="margin-top:12px;" onclick="updatePin()">Update PIN</button>
-
-      <div id="pinMsg" class="muted" style="margin-top:10px;"></div>
-    </div>
-
-    <!-- 🟣 WhatsApp Settings -->
-    <div class="card" style="margin-bottom:20px;">
-      <h2 style="color:#1E3A8A;margin-top:0;">WhatsApp Settings</h2>
-
-      <label>Enable WhatsApp</label>
-      <input type="checkbox" id="waToggle">
-
-      <div id="waFields" style="display:none;margin-top:12px;">
-        <label>Ultramsg Instance ID</label>
-        <input id="waInstance" placeholder="Example: instance12345">
-
-        <label>Ultramsg Token</label>
-        <input id="waToken" placeholder="Your API token">
-
-        <label>Sender Number</label>
-        <input id="waNumber" placeholder="+91XXXXXXXXXX">
-
-        <button class="btn btn-ghost" style="margin-top:10px" onclick="testWA()">Test WhatsApp API</button>
-        <div id="waMsg" class="muted" style="margin-top:8px;"></div>
+      <div>
+        <label>Ticket Theme</label>
+        <select id="ticketThemeSelect">
+          <option value="bright">Bright (Default)</option>
+          <option value="dark">Dark</option>
+          <option value="mirai">Mirai Theme</option>
+        </select>
       </div>
-
-      <button class="btn btn-primary" style="margin-top:14px;" onclick="saveWA()">Save WhatsApp Settings</button>
     </div>
+    <p class="theme-preview">
+      Dashboard theme applies immediately; ticket theme is applied to the ticket page.
+    </p>
+    <br>
+    <button class="save-btn" onclick="saveTheme()">Save Themes</button>
+  </section>
 
-    <!-- 🟠 Email Settings -->
-    <div class="card" style="margin-bottom:20px;">
-      <h2 style="color:#1E3A8A;margin-top:0;">Email Settings</h2>
-
-      <label>Enable Email</label>
-      <input type="checkbox" id="emailToggle">
-
-      <div id="emailFields" style="display:none;margin-top:12px;">
-        <label>EmailJS Service ID</label>
-        <input id="emailService">
-
-        <label>EmailJS Template ID (Approval Mail)</label>
-        <input id="emailTemplate">
-
-        <label>EmailJS User ID</label>
-        <input id="emailUser">
-      </div>
-
-      <button class="btn btn-primary" style="margin-top:14px;" onclick="saveEmail()">Save Email Settings</button>
-
-      <div id="emailMsg" class="muted" style="margin-top:10px;"></div>
-    </div>
-
-  </main>
-
-</div>
+</main>
 
 <!-- Firebase -->
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
 <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
 
-
-
 <script src="js/firebase-config.js"></script>
 <script src="js/utils.js"></script>
-<script> loadEventLogo(); requireAdmin(); </script>
-
 <script src="js/settings.js"></script>
 
 </body>

@@ -1,148 +1,189 @@
-/* =======================================================
+/* =========================================================
    NextXL Ideathon – Utility Functions
-   Mirai School of Technology, Bengaluru
-========================================================= */
+   Used across Registration, Admin, Attendance, Ticket
+   ========================================================= */
 
-
-/* -------------------------------------------------------
-   1) Generate Auto Team ID (25xxxx)
--------------------------------------------------------- */
-function generateTeamID() {
-    let randomNum = Math.floor(1000 + Math.random() * 9000);
-    return "25" + randomNum;
+// -------------------------------
+// TEAM ID GENERATION (25XXXX)
+// -------------------------------
+function generateTeamId() {
+  const rand = Math.floor(1000 + Math.random() * 9000);
+  return "25" + rand;
 }
 
-
-/* -------------------------------------------------------
-   2) Validate Email
--------------------------------------------------------- */
+// -------------------------------
+// EMAIL VALIDATION
+// -------------------------------
 function isValidEmail(email) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-
-/* -------------------------------------------------------
-   3) Validate Phone (10 digits India)
--------------------------------------------------------- */
+// -------------------------------
+// PHONE VALIDATION (INDIA)
+// -------------------------------
 function isValidPhone(phone) {
-    return /^[6-9]\d{9}$/.test(phone);
+  return /^[6-9]\d{9}$/.test(phone);
 }
 
-
-/* -------------------------------------------------------
-   4) Validate LinkedIn URL (must be valid)
--------------------------------------------------------- */
-function isValidLinkedIn(url) {
-    return /^https?:\/\/(www\.)?linkedin\.com\/.+$/.test(url);
-}
-
-
-/* -------------------------------------------------------
-   5) Validate at least 1 Female Member
--------------------------------------------------------- */
-function hasAtLeastOneFemale(leaderGender, members) {
-    if (leaderGender === "Female") return true;
-
-    for (let m of members) {
-        if (m.gender === "Female") return true;
-    }
+// -------------------------------
+// URL VALIDATION (Video / Drive / YouTube)
+// -------------------------------
+function isValidUrl(url) {
+  if (!url) return false;
+  try {
+    new URL(url);
+    return true;
+  } catch {
     return false;
+  }
 }
 
-
-/* -------------------------------------------------------
-   6) Validate EXACT 4 members total (1 leader + 3 members)
--------------------------------------------------------- */
-function validateTeamSize(members) {
-    return members.length === 3;
+// -------------------------------
+// MEMBER COUNT (3–5 MEMBERS ONLY)
+// -------------------------------
+function isValidTeamSize(members) {
+  return members.length >= 3 && members.length <= 5;
 }
 
-
-/* -------------------------------------------------------
-   7) Save Setting (localStorage)
--------------------------------------------------------- */
-function saveSetting(key, value) {
-    localStorage.setItem(key, JSON.stringify(value));
+// -------------------------------
+// LEADER OBJECT BUILDER
+// -------------------------------
+function buildLeaderObject(form) {
+  return {
+    name: form.leaderName,
+    email: form.leaderEmail,
+    phone: form.leaderPhone,
+    college: form.collegeName,
+    university: form.universityName,
+    department: form.department,
+    year: form.year,
+    gender: form.gender,
+    idProofUrl: form.idProofUrl || "",
+  };
 }
 
-
-/* -------------------------------------------------------
-   8) Load Setting (localStorage)
--------------------------------------------------------- */
-function getSetting(key, defaultValue = null) {
-    let stored = localStorage.getItem(key);
-    if (!stored) return defaultValue;
-    return JSON.parse(stored);
+// -------------------------------
+// IDEA OBJECT BUILDER
+// -------------------------------
+function buildIdeaObject(form) {
+  return {
+    title: form.ideaTitle,
+    description: form.ideaDesc,
+    videoLink: form.videoLink,
+  };
 }
 
-
-/* =======================================================
-   9) Load Event Logo (Global Dynamic Logo Loader)
-========================================================= */
-
-async function loadEventLogo() {
-    try {
-        const snap = await db.collection("settings").doc("main").get();
-        if (!snap.exists) return;
-
-        const data = snap.data();
-        if (!data.logoUrl) return;
-
-        // Set logo everywhere with class "dynamic-logo"
-        document.querySelectorAll(".dynamic-logo").forEach(img => {
-            img.src = data.logoUrl;
-        });
-
-    } catch (err) {
-        console.warn("Logo load failed:", err);
-    }
+// -------------------------------
+// TEAM PAYLOAD BUILDER
+// -------------------------------
+function buildTeamPayload({ teamId, teamName, leader, members, idea }) {
+  return {
+    teamId,
+    teamName,
+    leader,
+    members,
+    idea,
+    status: "pending",        // pending | accepted | rejected
+    attendance: false,
+    checkedIn: false,
+    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+  };
 }
 
+// -------------------------------
+// FIRESTORE SAVE
+// -------------------------------
+async function saveTeamToFirestore(teamData) {
+  if (!window.db) throw new Error("Firestore not initialized");
+  await db.collection("teams").doc(teamData.teamId).set(teamData);
+}
 
-/* =======================================================
-   10) ADMIN LOGIN CHECK (PIN SECURITY)
-========================================================= */
+// -------------------------------
+// GET TEAM BY ID
+// -------------------------------
+async function getTeamById(teamId) {
+  const doc = await db.collection("teams").doc(teamId).get();
+  return doc.exists ? doc.data() : null;
+}
 
+// -------------------------------
+// ADMIN AUTH HELPERS
+// -------------------------------
 function isAdminLoggedIn() {
-    return localStorage.getItem("admin_logged_in") === "true";
+  return localStorage.getItem("admin_logged_in") === "true";
 }
 
 function requireAdmin() {
-    if (!isAdminLoggedIn()) {
-        location.href = "admin-login.html";
-    }
+  if (!isAdminLoggedIn()) {
+    window.location.href = "admin-login.html";
+  }
 }
 
 function logoutAdmin() {
-    localStorage.removeItem("admin_logged_in");
-    location.href = "admin-login.html";
+  localStorage.removeItem("admin_logged_in");
+  window.location.href = "admin-login.html";
 }
 
+// -------------------------------
+// LOAD EVENT SETTINGS (LOGO, NAME)
+// -------------------------------
+async function loadEventSettings() {
+  try {
+    const snap = await db.collection("settings").doc("event").get();
+    if (!snap.exists) return null;
+    return snap.data();
+  } catch (e) {
+    console.warn("Failed to load event settings", e);
+    return null;
+  }
+}
 
-/* =======================================================
-   11) WhatsApp API – UltraMsg Test
-========================================================= */
+// Apply dashboard theme classes to <body>
+function applyDashboardTheme(theme) {
+  const t = theme || localStorage.getItem("dashboardTheme") || localStorage.getItem("theme");
+  document.body.classList.remove("theme-dark", "theme-mirai");
+  if (!t || t === "bright") return;
+  if (t === "dark") document.body.classList.add("theme-dark");
+  if (t === "mirai") document.body.classList.add("theme-mirai");
+}
 
-async function testUltramsgAPI(instance, token, number) {
-    try {
-        let res = await fetch(`https://api.ultramsg.com/${instance}/messages`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-                token: token,
-                to: number,
-                body: "Test message from NextXL Ideathon"
-            })
-        });
+// Apply stored dashboard theme immediately (for admin pages that include utils.js)
+// Try to apply on DOMContentLoaded so body exists and CSS rules match
+function tryApplyDashboardThemeAtDOMReady() {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      try { applyDashboardTheme(); } catch (e) { /* ignore */ }
+    });
+  } else {
+    try { applyDashboardTheme(); } catch (e) { /* ignore */ }
+  }
+}
+tryApplyDashboardThemeAtDOMReady();
 
-        let data = await res.json();
-        if (data.error) {
-            throw new Error(data.error.message || "Invalid API credentials");
-        }
-
-        return true;
-    } catch (err) {
-        console.error("WhatsApp API Error:", err);
-        throw err;
+// Load public settings (site title, subtitle) and apply to page elements if present
+async function loadAndApplyPublicSettings() {
+  if (typeof db === "undefined") return;
+  try {
+    const snap = await db.collection("settings").doc("main").get();
+    if (!snap.exists) return;
+    const s = snap.data() || {};
+    const titleEl = document.getElementById("siteTitle");
+    const subtitleEl = document.getElementById("siteSubtitle");
+    if (titleEl) titleEl.textContent = s.siteTitle || s.eventName || titleEl.textContent;
+    if (subtitleEl) subtitleEl.textContent = s.eventPlace || subtitleEl.textContent;
+    // if dashboardTheme saved in settings, persist and apply it
+    if (s.dashboardTheme) {
+      localStorage.setItem("dashboardTheme", s.dashboardTheme);
+      applyDashboardTheme(s.dashboardTheme);
     }
+    // also keep ticketTheme in localStorage for qr-ticket fallback
+    if (s.ticketTheme) {
+      localStorage.setItem("ticketTheme", s.ticketTheme);
+    }
+  } catch (e) {
+    console.warn("Failed to load public settings", e);
+  }
 }
+
+// attempt to load public settings (non-blocking)
+loadAndApplyPublicSettings();

@@ -1,97 +1,142 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Attendance - NextXL Admin</title>
+  <meta charset="UTF-8" />
+  <title>Attendance | NextXL Admin</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link rel="stylesheet" href="css/admin.css">
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/admin.css" />
 
-    <!-- Firebase -->
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
 
-    <script src="js/firebase-config.js"></script>
-    <script src="js/utils.js"></script>
+  <!-- Favicon & theme color -->
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <meta name="theme-color" content="#0b3d91">
 </head>
 
-<body onload="requireAdmin(); loadEventLogo();">
+<body onload="requireAdmin()">
+    <div class="admin-layout">
 
-<div class="app">
+  <aside class="sidebar">
+    <!-- sidebar links -->
+  </aside>
 
-    <!-- Sidebar -->
-    <aside class="sidebar">
-        <img src="images/Mirai-logo.jpeg" class="dynamic-logo" alt="logo">
-        <h2>NextXL Admin</h2>
-        <div class="small">Mirai School of Technology</div>
-
-        <button onclick="location.href='admin-dashboard.html'">Dashboard</button>
-        <button style="background:#0b1e63;color:white;">Attendance</button>
-        <button onclick="location.href='qr-scanner.html'">QR Scanner</button>
-        <button onclick="location.href='settings.html'">Settings</button>
-
-        <div class="logout-box">
-            <button onclick="logoutAdmin()">Logout</button>
-        </div>
-    </aside>
-
-    <!-- Main -->
-    <main class="main">
-
-        <h1>Attendance</h1>
-
-        <div class="card">
-
-            <div class="flex-row" style="gap:10px; flex-wrap:wrap;">
-                <input id="searchId" placeholder="Search by Team ID" />
-                <input id="searchName" placeholder="Search by Team Name" />
-                <button class="btn btn-primary" onclick="loadAttendance()">Refresh</button>
-            </div>
-        </div>
-
-        <div class="card" style="overflow-x:auto;">
-            <table class="list-table">
-                <thead>
-                    <tr>
-                        <th>Team ID</th>
-                        <th>Team Name</th>
-                        <th>Leader</th>
-                        <th>Status</th>
-                        <th>Attendance</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody id="attendanceTable"></tbody>
-            </table>
-        </div>
-
-        <!-- Modal -->
-        <div id="attModal" class="hidden modal-box">
-            <div class="modal-content">
-                <h2>Team Details</h2>
-
-                <p><b>Team ID:</b> <span id="v-teamId"></span></p>
-                <p><b>Team Name:</b> <span id="v-teamName"></span></p>
-                <p><b>Leader:</b> <span id="v-leader"></span></p>
-                <p><b>Status:</b> <span id="v-status"></span></p>
-
-                <p><b>Members:</b></p>
-                <ul id="v-members"></ul>
-
-                <p><b>Attendance:</b> <span id="v-att"></span></p>
-
-                <div class="modal-buttons">
-                    <button id="v-mark" class="green">Mark Present</button>
-                    <button id="v-undo" class="orange hidden">Undo</button>
-                    <button onclick="closeAttModal()" class="red">Close</button>
-                </div>
-            </div>
-        </div>
-
-    </main>
+  <main class="admin-content">
+    <!-- page content -->
+  </main>
 
 </div>
 
+
+<div class="admin-wrapper">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <div class="brand">
+      <img src="images/mirai-logo.jpeg" alt="Mirai">
+      <h3>NextXL Admin</h3>
+    </div>
+
+    <nav>
+      <a href="admin-dashboard.html">Dashboard</a>
+      <a href="attendance.html" class="active">Attendance</a>
+      <a href="qr-scanner.html">QR Scanner</a>
+      <a href="settings.html">Settings</a>
+      <a href="#" onclick="logoutAdmin()" class="logout">Logout</a>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="admin-main">
+
+    <div class="topbar">
+      <h1>Attendance</h1>
+    </div>
+
+    <!-- MODE BUTTONS -->
+    <div class="attendance-modes">
+      <button onclick="switchMode('id')">By Team ID</button>
+      <button onclick="switchMode('name')">By Team Name</button>
+      <button onclick="goToQR()">By QR Scan</button>
+    </div>
+
+    <!-- MODE: TEAM ID -->
+    <div class="mode-box" id="mode-id">
+      <h3>Mark Attendance by Team ID</h3>
+      <input type="text" id="teamIdInput" placeholder="Enter Team ID">
+      <div class="action-row">
+        <button class="btn-primary" onclick="markByTeamId()">Mark Present</button>
+        <button class="btn-danger" onclick="undoAttendance()">Undo</button>
+      </div>
+    </div>
+
+    <!-- MODE: TEAM NAME -->
+    <div class="mode-box hidden" id="mode-name">
+      <h3>Mark Attendance by Team Name</h3>
+      <input type="text" id="teamNameInput" placeholder="Enter Team Name">
+      <div class="action-row">
+        <button class="btn-primary" onclick="markByTeamName()">Find Team</button>
+        <button class="btn-danger" onclick="undoAttendance()">Undo</button>
+      </div>
+    </div>
+
+    <!-- TEAM DETAILS (shown after search by ID or Name) -->
+    <div id="attendanceTeamCard" class="team-card" style="display:none;">
+      <h3>Team Details</h3>
+      <p><strong>Team ID:</strong> <span id="td_teamId">—</span></p>
+      <p><strong>Team Name:</strong> <span id="td_teamName">—</span></p>
+      <p><strong>Leader:</strong> <span id="td_leaderName">—</span></p>
+      <p><strong>College:</strong> <span id="td_college">—</span></p>
+      <p><strong>University:</strong> <span id="td_university">—</span></p>
+      <p><strong>Status:</strong> <span id="td_status">—</span></p>
+      <p><strong>Attendance:</strong> <span id="td_att">—</span></p>
+      <div class="action-row" style="margin-top:8px;">
+        <button class="btn-primary" id="teamMarkBtn">Mark Present</button>
+        <button class="btn-secondary" id="teamUndoBtn">Undo</button>
+      </div>
+    </div>
+
+    <!-- STATUS -->
+    <p id="statusMsg" class="status-msg"></p>
+
+    <!-- Attendance List / Controls -->
+    <div class="attendance-list-card">
+      <div class="attendance-list-header">
+        <h3>Attendance List</h3>
+        <div class="list-controls">
+          <input type="text" id="attendanceSearch" placeholder="Search by Team ID or Team Name" oninput="filterAttendanceList()">
+          <button class="btn-secondary" id="refreshListBtn" onclick="loadAttendanceList()">Refresh</button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table id="attendanceTable">
+          <thead>
+            <tr>
+              <th>Team ID</th>
+              <th>Team Name</th>
+              <th>Leader</th>
+              <th>College</th>
+              <th>Attendance</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="attendanceTableBody">
+            <tr><td colspan="6">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- JS -->
+<script src="js/firebase-config.js"></script>
+<script src="js/utils.js"></script>
 <script src="js/attendance.js"></script>
 
 </body>

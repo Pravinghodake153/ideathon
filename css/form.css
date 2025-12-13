@@ -1,0 +1,180 @@
+/* ======================================================
+   FORM BEAUTIFICATION – NextXL Ideathon
+   This file ENHANCES visuals only.
+====================================================== */
+
+/* ---------- Smooth card animation ---------- */
+.register-box {
+  animation: fadeUp 0.5s ease;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ---------- Inputs hover & focus glow ---------- */
+input,
+select,
+textarea {
+  transition: all 0.2s ease;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+  background: #f3f7ff;
+  border-color: #9bb6ff;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  background: #ffffff;
+  transform: scale(1.01);
+}
+
+/* ---------- Placeholder polish ---------- */
+input::placeholder,
+textarea::placeholder {
+  color: #9aa8d6;
+  opacity: 1;
+}
+
+/* ---------- Rules box enhancement ---------- */
+.rules-box {
+  background: linear-gradient(135deg, #eef4ff, #f9fbff);
+}
+
+.rules-box li::marker {
+  color: #0b5cff;
+}
+
+/* ---------- Section headers underline ---------- */
+h3 {
+  position: relative;
+  padding-bottom: 6px;
+}
+
+h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 50px;
+  height: 3px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #0b5cff, #8aa9ff);
+}
+
+/* ---------- Leader & member cards ---------- */
+.member-card,
+.leader-grid {
+  transition: box-shadow 0.2s ease;
+}
+
+.member-card:hover {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* ---------- Add member button ---------- */
+.action-btn {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(11,92,255,0.35);
+}
+
+/* ---------- Remove button polish ---------- */
+.remove-btn {
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.remove-btn:hover {
+  background: #d93030;
+  transform: scale(1.03);
+}
+
+/* ---------- Submit button premium look ---------- */
+.submit-btn {
+  background: linear-gradient(135deg, #0b5cff, #003ecb);
+  transition: all 0.25s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgba(0,76,255,0.4);
+}
+
+/* ---------- Floating team ID highlight ---------- */
+.team-id-floating {
+  box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+
+/* ---------- Error message animation ---------- */
+.error-msg {
+  animation: shake 0.3s ease;
+}
+
+@keyframes shake {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+  75% { transform: translateX(-4px); }
+  100% { transform: translateX(0); }
+}
+
+/* ---------- File input styling (leader ID) ---------- */
+.file-row input[type="file"] {
+  display: inline-block;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: linear-gradient(180deg,#fafcff,#eef4ff);
+  border: 1px dashed rgba(11,92,255,0.12);
+  cursor: pointer;
+}
+
+/* ---------- Micro interactions for member controls ---------- */
+.member-controls .action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- Subtle card entrance for member cards ---------- */
+.member-card {
+  transform-origin: center;
+  animation: cardEntrance .36s ease both;
+}
+@keyframes cardEntrance {
+  from { opacity: 0; transform: translateY(8px) scale(.995); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---------- Mobile tweaks ---------- */
+@media (max-width: 600px) {
+  .team-id-floating {
+    top: 8px;
+    right: 10px;
+    font-size: 12px;
+  }
+
+  .header-center h1 {
+    font-size: 22px;
+  }
+
+  .register-box {
+    padding: 22px;
+  }
+
+  .member-grid { grid-template-columns: 1fr; }
+}
+

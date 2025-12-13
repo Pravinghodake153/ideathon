@@ -1,219 +1,138 @@
-/* ==========================================
-   NextXL — SETTINGS LOGIC
-   - Event settings
-   - PIN update
-   - WhatsApp toggle + API test
-   - Email settings
-=========================================== */
+/* ===================================================
+   SETTINGS LOGIC – NextXL Ideathon
+=================================================== */
 
-const settingsRef = db.collection("settings").doc("main");
+requireAdmin();
 
-// ---------------------- LOAD SETTINGS ----------------------
+const SETTINGS_DOC = db.collection("settings").doc("main");
+const IMGBB_API_KEY = "3d8793976481f65fd23e3e8cd76c23d9";
+
+/* -----------------------------
+   APPLY THEME ON LOAD
+----------------------------- */
+(function applyTheme() {
+  const t = localStorage.getItem("theme") || "bright";
+  document.body.classList.remove("theme-dark", "theme-mirai");
+  if (t === "dark") document.body.classList.add("theme-dark");
+  if (t === "mirai") document.body.classList.add("theme-mirai");
+})();
+
+/* -----------------------------
+   LOAD SETTINGS
+----------------------------- */
 async function loadSettings() {
-  try {
-    const snap = await settingsRef.get();
-    if (!snap.exists) return;
+  const doc = await SETTINGS_DOC.get();
+  if (!doc.exists) return;
 
-    const s = snap.data();
+  const s = doc.data();
 
-    // EVENT SETTINGS
-    document.getElementById("eventName").value = s.eventName || "";
-    document.getElementById("eventDate").value = s.eventDate || "";
-    document.getElementById("eventTime").value = s.eventTime || "";
-    document.getElementById("eventLocation").value = s.eventLocation || "";
+  // site title (page header)
+  if (s.siteTitle && document.getElementById("siteTitle")) {
+    document.getElementById("siteTitle").value = s.siteTitle;
+  }
 
-    if (s.logoUrl) {
-      document.getElementById("logoPreview").src = s.logoUrl;
-    }
+  eventName.value = s.eventName || "";
+  eventDate.value = s.eventDate || "";
+  eventTime.value = s.eventTime || "";
+  eventPlace.value = s.eventPlace || "";
 
-    // WHATSAPP SETTINGS
-    document.getElementById("waToggle").checked = s.whatsappEnabled || false;
-    document.getElementById("waInstance").value = s.waInstance || "";
-    document.getElementById("waToken").value = s.waToken || "";
-    document.getElementById("waNumber").value = s.waNumber || "";
-
-    toggleWAFields();
-
-    // EMAIL SETTINGS
-    document.getElementById("emailToggle").checked = s.emailEnabled || false;
-    document.getElementById("emailService").value = s.emailService || "";
-    document.getElementById("emailTemplate").value = s.emailTemplate || "";
-    document.getElementById("emailUser").value = s.emailUser || "";
-
-    toggleEmailFields();
-
-  } catch (err) {
-    console.error(err);
+  // load dashboard/ticket themes
+  if (s.dashboardTheme && document.getElementById("dashboardThemeSelect")) {
+    document.getElementById("dashboardThemeSelect").value = s.dashboardTheme;
+    localStorage.setItem("dashboardTheme", s.dashboardTheme);
+    // apply immediately to admin/settings UI
+    document.body.classList.remove("theme-dark", "theme-mirai");
+    if (s.dashboardTheme === "dark") document.body.classList.add("theme-dark");
+    if (s.dashboardTheme === "mirai") document.body.classList.add("theme-light-blue");
+  }
+  if (s.ticketTheme && document.getElementById("ticketThemeSelect")) {
+    document.getElementById("ticketThemeSelect").value = s.ticketTheme;
+    localStorage.setItem("ticketTheme", s.ticketTheme);
   }
 }
 
 loadSettings();
 
-// ----------------------------------------------------------
-// TOGGLE HANDLERS
-// ----------------------------------------------------------
-document.getElementById("waToggle").addEventListener("change", toggleWAFields);
-document.getElementById("emailToggle").addEventListener("change", toggleEmailFields);
+/* -----------------------------
+   SAVE EVENT DETAILS
+----------------------------- */
+async function saveEventDetails() {
+  await SETTINGS_DOC.set({
+    siteTitle: (document.getElementById("siteTitle") && document.getElementById("siteTitle").value) || "",
+    eventName: eventName.value,
+    eventDate: eventDate.value,
+    eventTime: eventTime.value,
+    eventPlace: eventPlace.value
+  }, { merge: true });
 
-function toggleWAFields() {
-  document.getElementById("waFields").style.display =
-    document.getElementById("waToggle").checked ? "block" : "none";
+  alert("Event details saved");
 }
 
-function toggleEmailFields() {
-  document.getElementById("emailFields").style.display =
-    document.getElementById("emailToggle").checked ? "block" : "none";
-}
-
-// ----------------------------------------------------------
-// SAVE EVENT SETTINGS
-// ----------------------------------------------------------
-async function saveEventSettings() {
-  const name = eventName.value.trim();
-  const date = eventDate.value;
-  const time = eventTime.value;
-  const location = eventLocation.value.trim();
-
-  let logoUrl = document.getElementById("logoPreview").src;
-
+/* -----------------------------
+   SAVE THEME
+----------------------------- */
+async function saveTheme() {
+  const dash = (document.getElementById("dashboardThemeSelect") && document.getElementById("dashboardThemeSelect").value) || "bright";
+  const ticket = (document.getElementById("ticketThemeSelect") && document.getElementById("ticketThemeSelect").value) || "bright";
+  // persist locally and in Firestore
+  localStorage.setItem("dashboardTheme", dash);
+  localStorage.setItem("ticketTheme", ticket);
   try {
-    await settingsRef.set({
-      eventName: name,
-      eventDate: date,
-      eventTime: time,
-      eventLocation: location,
-      logoUrl: logoUrl
-    }, { merge: true });
-
-    document.getElementById("eventMsg").innerText = "Saved ✔";
-  } catch (err) {
-    document.getElementById("eventMsg").innerText = "Error: " + err.message;
+    await SETTINGS_DOC.set({ dashboardTheme: dash, ticketTheme: ticket }, { merge: true });
+    // apply immediately to this admin page
+    document.body.classList.remove("theme-dark", "theme-mirai");
+    if (dash === "dark") document.body.classList.add("theme-dark");
+    if (dash === "mirai") document.body.classList.add("theme-mirai");
+    alert("Themes saved");
+  } catch (e) {
+    console.error("Failed to save themes", e);
+    alert("Could not save themes. Check console.");
   }
 }
 
-// ----------------------------------------------------------
-// LOGO UPLOAD (Firebase Storage — Later Step 9)
-// ----------------------------------------------------------
-// ------------------------------
-// FREE LOGO UPLOAD TO IMGBB
-// ------------------------------
-document.getElementById("logoInput").addEventListener("change", async function (e) {
-    const file = e.target.files[0];
-    if (!file) return;
+/* Apply dashboard theme live preview when changing selector */
+if (typeof document !== "undefined") {
+  const dsel = document.getElementById("dashboardThemeSelect");
+  if (dsel) {
+    dsel.addEventListener("change", () => {
+      const v = dsel.value;
+      document.body.classList.remove("theme-dark", "theme-mirai");
+      if (v === "dark") document.body.classList.add("theme-dark");
+      if (v === "mirai") document.body.classList.add("theme-mirai");
+    });
+  }
+}
 
-    const preview = document.getElementById("logoPreview");
-    preview.src = URL.createObjectURL(file);
+/* -----------------------------
+   UPLOAD TICKET WATERMARK
+   (small center/logo image shown on ticket)
+----------------------------- */
+async function uploadTicketWatermark() {
+  const file = ticketWatermarkFile.files[0];
+  if (!file) return alert("Select a watermark image first");
 
-    // Your provided imgbb API key
-    const apiKey = "3d8793976481f65fd23e3e8cd76c23d9";
+  const fd = new FormData();
+  fd.append("image", file);
 
-    let formData = new FormData();
-    formData.append("image", file);
+  try {
+    const res = await fetch(
+      `https://api.imgbb.com/1/upload?key=${IMGBB_API_KEY}`,
+      { method: "POST", body: fd }
+    );
 
-    document.getElementById("eventMsg").innerText = "Uploading…";
-
-    try {
-        const res = await fetch(`https://api.imgbb.com/1/upload?key=${apiKey}`, {
-            method: "POST",
-            body: formData
-        });
-
-        const data = await res.json();
-
-        if (!data.success) {
-            document.getElementById("eventMsg").innerText = "❌ Upload failed";
-            return;
-        }
-
-        const url = data.data.url;
-
-        // Save logo URL in Firestore
-        await settingsRef.set({ logoUrl: url }, { merge: true });
-
-        preview.src = url;
-        document.getElementById("eventMsg").innerText = "✔ Logo uploaded successfully (Free Hosting)";
-
-    } catch (err) {
-        document.getElementById("eventMsg").innerText = "Error: " + err.message;
+    const data = await res.json();
+    if (!data.success) {
+      alert("Watermark upload failed");
+      return;
     }
-});
 
-
-// ----------------------------------------------------------
-// UPDATE ADMIN PIN (localStorage-only, not Firebase)
-// ----------------------------------------------------------
-function updatePin() {
-  const oldPin = oldPin.value.trim();
-  const newPinVal = newPin.value.trim();
-
-  const savedPin = localStorage.getItem("admin_pin") || "123456";
-
-  if (oldPin !== savedPin) {
-    pinMsg.innerText = "❌ Old PIN is incorrect";
-    return;
-  }
-  if (newPinVal.length !== 6 || isNaN(newPinVal)) {
-    pinMsg.innerText = "❌ New PIN must be 6-digit number";
-    return;
-  }
-
-  localStorage.setItem("admin_pin", newPinVal);
-  pinMsg.innerText = "✔ PIN updated successfully";
-  oldPin.value = "";
-  newPin.value = "";
-}
-
-// ----------------------------------------------------------
-// SAVE WHATSAPP SETTINGS
-// ----------------------------------------------------------
-async function saveWA() {
-  try {
-    await settingsRef.set({
-      whatsappEnabled: waToggle.checked,
-      waInstance: waInstance.value.trim(),
-      waToken: waToken.value.trim(),
-      waNumber: waNumber.value.trim()
+    await SETTINGS_DOC.set({
+      watermarkUrl: data.data.url
     }, { merge: true });
 
-    waMsg.innerText = "Saved ✔";
-  } catch (err) {
-    waMsg.innerText = "Error: " + err.message;
+    alert("Ticket watermark updated");
+  } catch (e) {
+    console.error("Watermark upload error", e);
+    alert("Watermark upload failed. Check console.");
   }
-}
-
-// TEST WHATSAPP API
-async function testWA() {
-  waMsg.innerText = "Testing…";
-
-  const ok = await testUltramsgAPI(
-    waInstance.value.trim(),
-    waNumber.value.trim(),
-    waToken.value.trim()
-  );
-
-  waMsg.innerText = ok ? "✔ API Working" : "❌ Invalid API";
-}
-
-// ----------------------------------------------------------
-// SAVE EMAIL SETTINGS
-// ----------------------------------------------------------
-async function saveEmail() {
-  try {
-    await settingsRef.set({
-      emailEnabled: emailToggle.checked,
-      emailService: emailService.value.trim(),
-      emailTemplate: emailTemplate.value.trim(),
-      emailUser: emailUser.value.trim()
-    }, { merge: true });
-
-    emailMsg.innerText = "Saved ✔";
-  } catch (err) {
-    emailMsg.innerText = "Error: " + err.message;
-  }
-}
-
-// -------------------------------------------------------
-function logoutAdmin() {
-  localStorage.removeItem("admin_logged_in");
-  window.location.href = "admin-login.html";
 }

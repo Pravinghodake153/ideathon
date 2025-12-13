@@ -1,215 +1,171 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>NextXL Ideathon – Registration | Mirai School of Technology</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NextXL Ideathon – Registration | Mirai School of Technology</title>
 
-    <!-- Google Font -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-    <!-- Styles -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/form.css">
+  <!-- Core styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/form.css">
+
+  <!-- Favicon & theme color -->
+  <link rel="icon" href="images/favicon.png" type="image/png">
+  <meta name="theme-color" content="#0b5cff">
 </head>
-
 <body>
 
-<!-- HEADER -->
-<header class="header">
-    <img src="images/Mirai-logo.jpeg" style="width:100px;margin-top:10px; margin-left:10px;" alt="Logo">
-    <h1>NextXL IDEATHON 2025</h1>
-    <p>Mirai School of Technology, Bengaluru</p>
-</header>
-
-
-<!-- REGISTRATION CONTAINER -->
- 
-<div class="register-box">
-
-    <h2 >Team Registration</h2>
-
-    <!-- AUTO TEAM ID -->
-    
-     <div class="team-id-box">
-        <label>Application ID (You Can't Change it):</label>
-        <input type="text" id="teamId" readonly>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-left">
+      <img src="images/Mirai-logo.jpeg" class="logo-img" alt="Mirai Logo" width="96" height="96">
     </div>
-    <!-- TEAM NAME -->
+    <div class="header-center">
+      <h1 id="siteTitle">NextXL IDEATHON 2025</h1>
+      <p id="siteSubtitle">Mirai School of Technology, Bengaluru</p>
+    </div>
+
+    <!-- Team ID (top-right, floating) -->
+    <div class="team-id-floating">
+      Team ID: <span id="teamIdDisplay">—</span>
+    </div>
+  </header>
+
+  <!-- Registration container -->
+  <main class="register-box">
+
+    <!-- RULES BOX -->
+    <div class="rules-box">
+      <h2>Important Rules</h2>
+      <ul>
+        <li>Team size: <strong>Minimum 3</strong>, <strong>Maximum 5</strong> members (including Leader).</li>
+        <li>No mandatory gender requirement — anyone can participate.</li>
+        <li>Idea submission must include a 3-minute video link (YouTube / Drive / public URL).</li>
+        <li>Leader must upload college ID / bonafide (image).</li>
+      </ul>
+    </div>
+
+    <h2 class="form-title">Team Registration</h2>
+
+    <!-- Team name -->
     <div class="input-group">
-        <label>Team Name *</label>
-        <input type="text" id="teamName" placeholder="Enter your team name" required>
+      <label>Team Name *</label>
+      <input type="text" id="teamName" placeholder="Enter your team name" required>
     </div>
 
     <hr>
 
-    <!-- TEAM LEADER SECTION -->
-    <h3>Team Leader Details</h3>
+    <!-- Leader details -->
+    <h3>Leader Details (Team Captain)</h3>
+    <div class="leader-grid">
+      <input type="text" id="leaderName" placeholder="Leader Full Name *">
+      <input type="email" id="leaderEmail" placeholder="Leader Email *">
+      <input type="text" id="leaderPhone" placeholder="Leader Phone *">
 
-    <div class="member-box">
-        <input type="text" id="leaderName" placeholder="Leader Name *">
-        <input type="email" id="leaderEmail" placeholder="Leader Email *">
-        <input type="text" id="leaderPhone" placeholder="Leader Phone *">
-        <select id="leaderDept">
-            <option value="">Select Department *</option>
-            <option>CSE</option>
-            <option>ECE</option>
-            <option>AI & ML</option>
-            <option>EEE</option>
-            <option>MECH</option>
-            <option>CIVIL</option>
-        </select>
-        <select id="leaderYear">
-            <option value="">Select Year *</option>
-            <option>1st Year</option>
-            <option>2nd Year</option>
-            <option>3rd Year</option>
-            <option>4th Year</option>
-        </select>
+      <select id="leaderStream">
+        <option value="">Select Stream / Department *</option>
+        <option>CSE</option>
+        <option>ECE</option>
+        <option>AI & ML</option>
+        <option>EEE</option>
+        <option>MECH</option>
+        <option>CIVIL</option>
+        <option>Other</option>
+      </select>
 
-        <select id="leaderGender">
-            <option value="">Gender *</option>
-            <option>Male</option>
-            <option>Female</option>
-        </select>
+      <select id="leaderYear">
+        <option value="">Select Year *</option>
+        <option>1st Year</option>
+        <option>2nd Year</option>
+        <option>3rd Year</option>
+        <option>4th Year</option>
+      </select>
 
-        <input type="url" id="leaderLinkedIn" placeholder="Leader LinkedIn URL *">
-        <input type="url" id="leaderGithub" placeholder="Leader GitHub (Optional)">
+      <select id="leaderGender">
+        <option value="">Gender *</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+
+      <input type="url" id="leaderLinkedIn" placeholder="LinkedIn URL*">
+      <input type="url" id="leaderGithub" placeholder="GitHub URL">
+      
+
+      <input type="text" id="leaderCollege" placeholder="College Name *">
+      <input type="text" id="leaderUniversity" placeholder="University Name *">
+
+      <div class="file-row">
+        <label>Upload College ID / Bonafide (image) *</label>
+        <input type="file" id="leaderIdCard" accept="image/*">
+        <small class="muted">Accepted: JPG / PNG / WebP. Max file size: 5 MB.</small>
+      </div>
     </div>
 
     <hr>
 
-    <!-- MEMBER 1 -->
-    <h3>Member 1</h3>
-    <div class="member-box">
-        <input type="text" id="m1Name" placeholder="Full Name *">
-        <input type="email" id="m1Email" placeholder="Email *">
-        <input type="text" id="m1Phone" placeholder="Phone *">
-        <select id="m1Dept">
-            <option value="">Select Department *</option>
-            <option>CSE</option>
-            <option>ECE</option>
-            <option>AI & ML</option>
-            <option>EEE</option>
-            <option>MECH</option>
-            <option>CIVIL</option>
-        </select>
-        <select id="m1Year">
-            <option value="">Select Year *</option>
-            <option>1st Year</option>
-            <option>2nd Year</option>
-            <option>3rd Year</option>
-            <option>4th Year</option>
-        </select>
+    <!-- Members dynamic -->
+    <h3>Team Members (3–5 total including leader)</h3>
+    <p class="muted">Add members until you reach 3–5 total. Leader counts as 1.</p>
 
-        <select id="m1Gender">
-            <option value="">Gender *</option>
-            <option>Male</option>
-            <option>Female</option>
-        </select>
-
-        <input type="url" id="m1LinkedIn" placeholder="LinkedIn URL *">
-        <input type="url" id="m1Github" placeholder="GitHub (Optional)">
+    <div id="membersContainer">
+      <!-- Member cards will be appended here by JS -->
     </div>
 
-    <!-- MEMBER 2 -->
-    <h3>Member 2</h3>
-    <div class="member-box">
-        <input type="text" id="m2Name" placeholder="Full Name *">
-        <input type="email" id="m2Email" placeholder="Email *">
-        <input type="text" id="m2Phone" placeholder="Phone *">
-        <select id="m2Dept">
-            <option value="">Select Department *</option>
-            <option>CSE</option>
-            <option>ECE</option>
-            <option>AI & ML</option>
-            <option>EEE</option>
-            <option>MECH</option>
-            <option>CIVIL</option>
-        </select>
-        <select id="m2Year">
-            <option value="">Select Year *</option>
-            <option>1st Year</option>
-            <option>2nd Year</option>
-            <option>3rd Year</option>
-            <option>4th Year</option>
-        </select>
-
-        <select id="m2Gender">
-            <option value="">Gender *</option>
-            <option>Male</option>
-            <option>Female</option>
-        </select>
-
-        <input type="url" id="m2LinkedIn" placeholder="LinkedIn URL *">
-        <input type="url" id="m2Github" placeholder="GitHub (Optional)">
-    </div>
-
-    <!-- MEMBER 3 -->
-    <h3>Member 3</h3>
-    <div class="member-box">
-        <input type="text" id="m3Name" placeholder="Full Name *">
-        <input type="email" id="m3Email" placeholder="Email *">
-        <input type="text" id="m3Phone" placeholder="Phone *">
-        <select id="m3Dept">
-            <option value="">Select Department *</option>
-            <option>CSE</option>
-            <option>ECE</option>
-            <option>AI & ML</option>
-            <option>EEE</option>
-            <option>MECH</option>
-            <option>CIVIL</option>
-        </select>
-        <select id="m3Year">
-            <option value="">Select Year *</option>
-            <option>1st Year</option>
-            <option>2nd Year</option>
-            <option>3rd Year</option>
-            <option>4th Year</option>
-        </select>
-
-        <select id="m3Gender">
-            <option value="">Gender *</option>
-            <option>Male</option>
-            <option>Female</option>
-        </select>
-
-        <input type="url" id="m3LinkedIn" placeholder="LinkedIn URL *">
-        <input type="url" id="m3Github" placeholder="GitHub (Optional)">
+    <div class="member-controls">
+      <button id="addMemberBtn" class="action-btn">+ Add Member</button>
+      <small class="muted">You can add up to 4 members (leader + up to 4 = 5).</small>
     </div>
 
     <hr>
 
-    <!-- IDEA DETAILS -->
+    <!-- Idea details -->
     <h3>Idea Details</h3>
 
     <div class="input-group">
-        <label>Idea Title *</label>
-        <input type="text" id="ideaTitle" placeholder="Enter idea title">
+      <label>Idea Title *</label>
+      <input type="text" id="ideaTitle" placeholder="Enter idea title">
     </div>
 
     <div class="input-group">
-        <label>Idea Description *</label>
-        <textarea id="ideaDesc" placeholder="Explain your idea"></textarea>
+      <label>Idea Description *</label>
+      <textarea id="ideaDesc" placeholder="Explain your idea (short summary)"></textarea>
     </div>
 
-    <p id="errorBox" class="error-msg"></p>
+    <div class="input-group">
+      <label>3-minute Idea Video Link (YouTube / Drive / Public URL) *</label>
+      <input type="url" id="ideaVideoLink" placeholder="https://">
+    </div>
 
-    <button class="submit-btn" onclick="submitForm()">Submit Registration</button>
+    <p id="errorBox" class="error-msg" style="display:none"></p>
 
-</div>
+    <div class="submit-row">
+      <button class="submit-btn" id="submitBtn">Submit Registration</button>
+    </div>
 
+  </main>
 
-<!-- Firebase Scripts -->
-<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
-<script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <!-- Firebase (v8 for compatibility with existing scripts) -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-firestore.js"></script>
+  <!-- Add Firebase Auth (needed to signInAnonymously when Firestore rules require auth) -->
+  <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-auth.js"></script>
+  
+  <!-- Utils / Config / Registration logic -->
+  <script src="js/firebase-config.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/registration.js"></script>
 
-
-
-<script> loadEventLogo(); </script>
-<script src="js/firebase-config.js"></script>
-<script src="js/utils.js"></script>
-<script src="js/registration.js"></script>
-
+  <!-- Inline small script to initialize members UI (keeps page usable even if registration.js loads later) -->
+  <script>
+    // Minimal safe init so UI shows 2 member input boxes by default (leader + 2 members = 3)
+    (function() {
+      // ensure registration.js will also initialize but we add minimal fallback
+      window._initialMemberBootstrap = true;
+    })();
+  </script>
 </body>
 </html>
